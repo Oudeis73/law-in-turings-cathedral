@@ -401,6 +401,9 @@ footer .fh{color:#c2d69a}
 @media(max-width:900px){footer .fgrid{grid-template-columns:minmax(0,1fr)}}
 #passages .tlane span{font-size:14px;font-weight:700;color:var(--moss);top:-10px;line-height:1.1}
 .fsmall .disc{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#c2d69a;margin-right:8px;font-weight:700}
+.panel .rc{font-size:14px;line-height:1.3;margin:2px 0 6px}
+.panel .refs{margin:0 0 8px;padding-left:1em;font-size:12.5px;line-height:1.28;color:var(--soft)}
+.panel .refs li{margin-bottom:4px}
 /* intent */
 #intent .ititle{font-size:clamp(34px,min(4vw,6.4vh),60px);line-height:.98;letter-spacing:-.03em;margin:0 0 clamp(18px,3.4vh,34px);max-width:none}
 #intent .ibody{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,72px);align-items:end}
@@ -550,7 +553,7 @@ const PARTS=[
   th:["Computational legal empiricism","Information extraction","Social simulation and agent-based modelling","Social GIS","Social network analysis","Complexity modelling"]},
  {id:"VI",s:"Research cases",t:"Research Cases",x:.66,y:.51,col:"#3a4f17",
   d:"Research projects that show these methods at work.",
-  th:["Neminem laedere: punishment and damaging behaviour","The tragedy of the commons: sanctions and cooperation","EUCaseNet and KnowLex: legal sources as networks","CrimeMiner: criminal networks","GigAdvisor: platform work and technoregulation","AI for Children: online age estimation","ToSware: consumer protection and legal NLP","AI and online misinformation"]}];
+  th:["Punishment and damaging behaviour (Neminem laedere)","Sanctions in social dilemmas (Tragedy of the commons)","EU case law and legal sources as networks (EUCaseNet, KnowLex)","Organised crime networks (CrimeMiner)","Platform workers' rights (GigAdvisor)","Children's online protection (AI for Children)","Unfair terms of service (ToSware)","Online misinformation (AI simulation)"]}];
 const pcol=Object.fromEntries(PARTS.map(p=>[p.id,p.col]));
 
 /* course map */
@@ -571,7 +574,7 @@ const T=[
  ["ik","Information and knowledge","III"],["pa","Processes and automation","III"],["rds","Reasoning and decision support","III"],
  ["leg","Legislation","IV"],["padm","Public administration","IV"],["court","Courts and ODR","IV"],["prof","Legal professions","IV"],
  ["cle","Computational legal empiricism","V"],["ie","Information extraction","V"],["abm","Agent-based models","V"],["gis","Social GIS","V"],["sna","Social network analysis","V"],["cx","Complexity modelling","V"],
- ["nl","Neminem laedere","VI"],["toc","Tragedy of the commons","VI"],["eucn","EUCaseNet and KnowLex","VI"],["crime","CrimeMiner","VI"],["gig","GigAdvisor","VI"],["ai4c","AI for Children","VI"],["tos","ToSware","VI"],["mis","Misinformation sandbox","VI"]
+ ["nl","Punishment and harm","VI"],["toc","Commons and social dilemmas","VI"],["eucn","Legal sources as networks","VI"],["crime","Criminal networks","VI"],["gig","Platform workers' rights","VI"],["ai4c","Child online protection","VI"],["tos","Unfair terms of service","VI"],["mis","Online misinformation","VI"]
 ].map(([id,label,part])=>({id,label,part,kind:"t"}));
 const TL=[["comp","ct"],["comp","ep"],["ep","css"],["ct","css"],["calc","jm"],["jm","doc"],["jm","logic"],["jm","pred"],["doc","ik"],["logic","rds"],["pred","rds"],["ik","pa"],["ik","leg"],["pa","leg"],["pa","padm"],["rds","padm"],["pa","court"],["rds","court"],["ik","prof"],["prof","ie"],
  ["cle","ep"],["cle","jm"],["cle","ie"],["cle","abm"],["cle","gis"],["cle","sna"],["cle","cx"],["abm","cx"],["sna","cx"],["css","abm"],["css","sna"],["gis","abm"],["pred","ie"],
@@ -613,9 +616,11 @@ function showNote(n){
  const others=N.filter(o=>o!==n).map(o=>[o,o.links.filter(x=>n.links.includes(x)).length]).filter(x=>x[1]);
  panel.innerHTML=`<p class="k">Note</p><h3>${esc(n.title)}</h3><p class="by">${esc(n.author)}</p><p>${esc(n.sum)}</p><div class="tags">${n.links.map(id=>`<span class="tag">${esc(byId[id].label)}</span>`).join("")}</div>${others.length?`<p class="k" style="margin-top:6px">Shares themes with</p><ul>${others.map(([o,k])=>`<li>${esc(o.author)}: ${k} theme${k>1?"s":""}</li>`).join("")}</ul>`:""}<button class="read" data-read="${n.id}">Read the full note</button>`;
 }
+const RC={"nl": {"p": "Neminem laedere", "what": "Simulating punishment, social learning and damaging behaviour.", "r": ["Lettieri, N., & Parisi, D. (2013). Neminem laedere. An evolutionary agent-based model of the interplay between punishment and damaging behaviours. Artificial Intelligence and Law, 21(4), 425–453."]}, "toc": {"p": "The tragedy of the commons", "what": "Simulating cooperation and sanctions in social dilemmas.", "r": ["Lettieri, N., & Vestoso, M. (2015). Simulating the core dynamics of a social dilemma: Individual choices, time and sanctions in the tragedy of the commons. In E. Tambouris et al. (Eds.), Electronic Government and Electronic Participation (Vol. 22, pp. 53–62). IOS Press."]}, "eucn": {"p": "EUCaseNet and KnowLex", "what": "Exploring EU case law through citation networks, and connecting legal sources through visual legal analytics.", "r": ["Lettieri, N., Altamura, A., Faggiano, A., & Malandrino, D. (2016). A computational approach for the experimental study of EU case law: Analysis and implementation. Social Network Analysis and Mining, 6, Article 56.", "Lettieri, N., Altamura, A., & Malandrino, D. (2017). The legal macroscope: Experimenting with visual legal analytics. Information Visualization, 16(4), 332–345."]}, "crime": {"p": "CrimeMiner", "what": "Studying organised crime through network analysis of investigative data.", "r": ["Lettieri, N., Malandrino, D., & Vicidomini, L. (2017). By investigation, I mean computation: A framework to investigate the societal dimension of crime. Trends in Organized Crime, 20(1), 31–54."]}, "gig": {"p": "GigAdvisor", "what": "Using data to protect platform workers' rights: reputation, nudges and techno-regulation.", "r": ["Lettieri, N., Guarino, A., Malandrino, D., & Zaccagnino, R. (2019). Platform economy and techno-regulation: Experimenting with reputation and nudge. Future Internet, 11(7), 163."]}, "ai4c": {"p": "AI for Children", "what": "Using AI to support children's online protection: age estimation from touch gestures.", "r": ["Zaccagnino, R., Capo, C., Guarino, A., Lettieri, N., & Malandrino, D. (2021). Techno-regulation and intelligent safeguards: Analysis of touch gestures for online child protection. Multimedia Tools and Applications, 80, 15803–15824."]}, "tos": {"p": "ToSware", "what": "Consumer protection and legal NLP: classifying the clauses of online terms of service by topic and fairness.", "r": []}, "mis": {"p": "AI regulatory sandbox", "what": "Testing regulatory responses to online misinformation through agent-based models and deep reinforcement learning.", "r": ["Zaccagnino, R., Lettieri, N., Malandrino, D., Lomasto, L., Camoia, A., & Guarino, A. (2025). Turning AI into a regulatory sandbox: Exploring information disorder mitigation strategies with ABM and deep reinforcement learning. Neural Computing and Applications, 37, 18679–18720."]}};
 function showTheme(c){
  const p=PARTS.find(p=>p.id===c.part),rs=[...(rel[c.id]||[])].map(id=>byId[id]),ns=N.filter(n=>n.links.includes(c.id));
- panel.innerHTML=`<p class="k">Part ${p.id}. ${esc(p.t)}</p><h3>${esc(c.label)}</h3><p class="by">Connected themes</p><div class="tags">${rs.map(r=>`<span class="tag">${esc(r.label)}</span>`).join("")}</div>${step===2?`<p class="by" style="margin-top:6px">${ns.length?`Discussed by ${ns.map(n=>esc(n.author)).join(", ")}`:"Not yet discussed in a note"}</p>`:""}`;
+ const rc=RC[c.id];
+ panel.innerHTML=`<p class="k">Part ${p.id}. ${esc(p.t)}</p><h3>${esc(c.label)}</h3>${rc?`<p class="rc"><b>Research case: ${esc(rc.p)}.</b> ${esc(rc.what)}</p>${rc.r.length?`<ul class="refs">${rc.r.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}`:""}<p class="by">Connected themes</p><div class="tags">${rs.map(r=>`<span class="tag">${esc(r.label)}</span>`).join("")}</div>${step===2?`<p class="by" style="margin-top:6px">${ns.length?`Discussed by ${ns.map(n=>esc(n.author)).join(", ")}`:"Not yet discussed in a note"}</p>`:""}`;
 }
 
 const svg=document.getElementById("net"),fig=document.getElementById("fig");
@@ -628,10 +633,10 @@ function draw(){
  let H,h="";pos={};
  if(!narrow){
   const sec=document.getElementById("network"),hdr=fig.getBoundingClientRect().top-sec.getBoundingClientRect().top,avail=innerHeight-document.querySelector("nav").offsetHeight-hdr-48;
-  const mx=18,cw=(W-mx*2)/6,top=92,row=innerWidth>=900&&innerHeight>=640?Math.max(34,Math.min(50,(avail-top-(step===2?130:10))/8)):50,maxR=Math.max(...P.map(p=>p.ts.length));
+  const mx=18,cw=(W-mx*2)/6,top=84,row=innerWidth>=900&&innerHeight>=640?Math.max(34,Math.min(50,(avail-top-(step===2?130:10))/8)):50,maxR=Math.max(...P.map(p=>p.ts.length));
   const lw=Math.floor((cw-26)/7.3);let colEnd=0;
-  P.forEach(p=>{let y=top;p.ts.forEach(t=>{const n=wrap(t.label,lw).length;pos[t.id]={y:y+14};y+=Math.max(row,n*17+12)});colEnd=Math.max(colEnd,y)});
-  const bandY=colEnd+(step===2?62:0);H=bandY+(step===2?62:10);
+  P.forEach(p=>{let y=top;p.ts.forEach(t=>{const n=wrap(t.label,lw).length;pos[t.id]={y:y+14};y+=Math.max(row,n*16+8)});colEnd=Math.max(colEnd,y)});
+  const bandY=colEnd+(step===2?50:0);H=bandY+(step===2?54:10);
   P.forEach((p,i)=>{const x=mx+i*cw+8;
    h+=`<text x="${x}" y="24" class="pn">${p.id}</text>`+wrap(p.s,Math.floor((cw-12)/9.4)).map((l,k)=>`<text x="${x}" y="${47+k*19}" class="ph">${esc(l)}</text>`).join("");
    if(i)h+=`<line x1="${mx+i*cw-4}" y1="8" x2="${mx+i*cw-4}" y2="${colEnd-10}" stroke="#e3e8df"/>`;
@@ -641,7 +646,7 @@ function draw(){
  }else{
   let y=10;const lx=34;
   P.forEach(p=>{h+=`<text x="10" y="${y+18}" class="pn">${p.id}</text><text x="34" y="${y+18}" class="ph">${esc(p.s)}</text>`;y+=34;
-   p.ts.forEach(t=>{pos[t.id]={x:20,y:y+8,lx,lw:Math.floor((W-(step===2?110:50))/7.3)};y+=wrap(t.label,pos[t.id].lw).length>1?40:28});y+=10});
+   p.ts.forEach(t=>{pos[t.id]={x:20,y:y+8,lx,lw:Math.floor((W-(step===2?110:50))/7.3)};y+=wrap(t.label,pos[t.id].lw).length>1?34:26});y+=10});
   H=y;N.forEach((n,i)=>{pos[n.id]={x:W-30,y:H*(i+1)/(N.length+1)}});
  }
  fig.style.height=H+"px";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
