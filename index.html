@@ -605,7 +605,7 @@ const ncol=id=>NCOL[N.findIndex(n=>n.id===id)%NCOL.length],ngrey=id=>NGREY[N.fin
 const rel={};TL.forEach(([a,b])=>{(rel[a]??=new Set).add(b);(rel[b]??=new Set).add(a)});
 const used=new Set(N.flatMap(n=>n.links));
 
-document.getElementById("key").innerHTML=`<span><span class="ramp">${PARTS.map(p=>`<i style="background:${p.col}"></i>`).join("")}</span>A course theme, in its part</span><span class="nk"><span class="ramp">${N.map(n=>`<i style="background:${ncol(n.id)};border-color:#fff"></i>`).join("")}</span>A participant's note, linked to the themes it discusses</span>`;
+document.getElementById("key").innerHTML=`<span><span class="ramp">${PARTS.map(p=>`<i style="background:${p.col}"></i>`).join("")}</span>A course theme, in its part</span><span class="nk"><span class="ramp">${N.map(n=>`<i style="background:${ncol(n.id)};border-color:#fff"></i>`).join("")}</span>A student's note, linked to the themes it discusses</span>`;
 document.getElementById("cards").innerHTML=N.map(n=>`<div class="card" data-id="${n.id}" tabindex="0" role="button"><span class="by">${esc(n.author)}</span><span class="t">${esc(n.title)}</span>${n.q?`<span class="q">${esc(n.q)}</span>`:`<span class="sum">${esc(n.sum)}</span>`}<button class="read" data-read="${n.id}">Read the note</button></div>`).join("");
 
 const panel=document.getElementById("panel");
