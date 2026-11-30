@@ -594,10 +594,12 @@ const N=[
   links:["ep","pred","rds","leg","padm","court","cle","abm","sna","nl","eucn","crime"]}
 ].map(n=>({...n,kind:"n"}));
 const byId=Object.fromEntries([...T,...N].map(d=>[d.id,d]));
+const NCOL=["#435c1b","#c15f3c","#2f6f73","#9a7b1c","#6b4f7a","#7a8f4e","#a34f6e"],NGREY=["#9aa093","#b3b8ad","#a7ada0","#bfc3ba","#8f968a","#c7cbc2","#a0a59a"];
+const ncol=id=>NCOL[N.findIndex(n=>n.id===id)%NCOL.length],ngrey=id=>NGREY[N.findIndex(n=>n.id===id)%NGREY.length];
 const rel={};TL.forEach(([a,b])=>{(rel[a]??=new Set).add(b);(rel[b]??=new Set).add(a)});
 const used=new Set(N.flatMap(n=>n.links));
 
-document.getElementById("key").innerHTML=`<span><span class="ramp">${PARTS.map(p=>`<i style="background:${p.col}"></i>`).join("")}</span>A course theme, in its part</span><span class="nk"><i style="background:#111410;border-color:#93ab6a;border-width:2px"></i>A participant's note, linked to the themes it discusses</span>`;
+document.getElementById("key").innerHTML=`<span><span class="ramp">${PARTS.map(p=>`<i style="background:${p.col}"></i>`).join("")}</span>A course theme, in its part</span><span class="nk"><span class="ramp">${N.map(n=>`<i style="background:${ncol(n.id)};border-color:#fff"></i>`).join("")}</span>A participant's note, linked to the themes it discusses</span>`;
 document.getElementById("cards").innerHTML=N.map(n=>`<div class="card" data-id="${n.id}" tabindex="0" role="button"><span class="by">${esc(n.author)}</span><span class="t">${esc(n.title)}</span>${n.q?`<span class="q">${esc(n.q)}</span>`:`<span class="sum">${esc(n.sum)}</span>`}<button class="read" data-read="${n.id}">Read the note</button></div>`).join("");
 
 const panel=document.getElementById("panel");
@@ -652,7 +654,7 @@ function draw(){
   return `<path class="rl" data-a="${a}" data-b="${b}" d="${d}"/>`}).join("");
  const tn=T.map(t=>{const p=pos[t.id],ls=wrap(t.label,p.lw);
   return `<g class="tn" data-id="${t.id}" tabindex="0" role="button" aria-label="${esc(t.label)}"><rect x="${p.x-10}" y="${p.y-12}" width="${p.lw*7.2+30}" height="${ls.length*15+10}" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="6" fill="${pcol[t.part]}" stroke="#2e3f12" stroke-width=".8"/>${ls.map((l,k)=>`<text x="${p.lx}" y="${p.y+5+k*17}">${esc(l)}</text>`).join("")}</g>`}).join("");
- const nn=step===2?N.map(n=>{const p=pos[n.id];return `<g class="nn" data-id="${n.id}" tabindex="0" role="button" aria-label="Note by ${esc(n.author)}"><circle cx="${p.x}" cy="${p.y}" r="13" fill="#000" stroke="#93ab6a" stroke-width="3"/><text x="${p.x}" y="${narrow?p.y+30:p.y+34}" text-anchor="middle" class="na">${esc(n.author)}</text></g>`}).join(""):"";
+ const nn=step===2?N.map(n=>{const p=pos[n.id];return `<g class="nn" data-id="${n.id}" tabindex="0" role="button" aria-label="Note by ${esc(n.author)}"><circle cx="${p.x}" cy="${p.y}" r="13" fill="${ncol(n.id)}" stroke="#fff" stroke-width="3"/><text x="${p.x}" y="${narrow?p.y+30:p.y+34}" text-anchor="middle" class="na" style="fill:${ncol(n.id)}">${esc(n.author)}</text></g>`}).join(""):"";
  svg.innerHTML=`<g>${h}</g><g>${rels}</g><g>${links}</g><g>${tn}</g><g>${nn}</g>`;
  paint();
 }
@@ -661,10 +663,10 @@ function paint(){
  const hiT=new Set(),hiN=new Set();
  if(s&&s.kind==="t"){hiT.add(s.id);(rel[s.id]||[]).forEach(x=>hiT.add(x));N.forEach(n=>{if(n.links.includes(s.id))hiN.add(n.id)})}
  if(s&&s.kind==="n"){hiN.add(s.id);s.links.forEach(x=>hiT.add(x))}
- svg.querySelectorAll(".tn").forEach(g=>{const id=g.dataset.id;g.style.opacity=s?(hiT.has(id)?1:.22):(step===2&&!used.has(id)?.35:1);g.classList.toggle("on",id===sel)});
- svg.querySelectorAll(".nn").forEach(g=>{g.style.opacity=s?(hiN.has(g.dataset.id)?1:.25):1});
+ svg.querySelectorAll(".tn").forEach(g=>{const id=g.dataset.id;g.style.opacity=s?(hiT.has(id)?1:.15):(step===2&&!used.has(id)?.35:1);g.classList.toggle("on",id===sel)});
+ svg.querySelectorAll(".nn").forEach(g=>{const on=s&&hiN.has(g.dataset.id);g.style.opacity=s?(on?1:.12):1;const c=g.querySelector("circle");c.setAttribute("r",on?16:13)});
  svg.querySelectorAll(".rl").forEach(p=>{p.style.opacity=s&&s.kind==="t"&&(p.dataset.a===sel||p.dataset.b===sel)?1:0});
- svg.querySelectorAll(".nl").forEach(p=>{const on=s?(s.kind==="n"?p.dataset.n===sel:p.dataset.t===sel):false;p.style.opacity=s?(on?.9:.04):.22;p.style.strokeWidth=on?2:1.2});
+ svg.querySelectorAll(".nl").forEach(p=>{const on=s?(s.kind==="n"?p.dataset.n===sel:p.dataset.t===sel):false;p.style.stroke=on?ncol(p.dataset.n):ngrey(p.dataset.n);p.style.opacity=s?(on?.95:.05):.55;p.style.strokeWidth=on?2.4:1.1});
  document.querySelectorAll(".nk").forEach(e=>e.style.display=step===2?null:"none");
  document.querySelectorAll(".card").forEach(c=>c.style.borderColor=c.dataset.id===sel?"#2e3f12":"");
  document.querySelectorAll("#steps button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.s===step)));
