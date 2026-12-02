@@ -860,7 +860,7 @@ let lastFocus=null;
 const slug=n=>n.author.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");
 function openNote(id){
  const n=byId[id],x=TXT[id];if(!n||!x)return;
- lastFocus=document.activeElement;
+ if(reader.hidden)lastFocus=document.activeElement;
  const parts=PARTS.map(p=>[p,n.links.filter(l=>byId[l].part===p.id)]).filter(v=>v[1].length);
  document.getElementById("rmargin").innerHTML=`<h4>Course themes in this note</h4>`+parts.map(([p,ls])=>`<div class="mp"><b>${p.id}. ${esc(p.s)}</b>${ls.map(l=>esc(byId[l].label)).join("<br>")}</div>`).join("");
  const ix=N.indexOf(n),pv=N[(ix+N.length-1)%N.length],nx=N[(ix+1)%N.length];
@@ -869,10 +869,12 @@ function openNote(id){
   +(x.refs.length?`<h3>References</h3><ol>${x.refs.map(r=>r.startsWith("## ")?`<li class="rg">${esc(r.slice(3))}</li>`:`<li>${esc(r)}</li>`).join("")}</ol>`:"")
   +`<nav class="rnav" aria-label="Other notes"><button class="read rn" data-read="${pv.id}"><span>← Previous note</span><b>${esc(pv.author)}</b></button><button class="read rn nx" data-read="${nx.id}"><span>Next note →</span><b>${esc(nx.author)}</b></button></nav>`;
  try{history.replaceState(null,"","#note-"+slug(n))}catch(e){}
- reader.hidden=false;document.body.style.overflow="hidden";rsheet.scrollTop=0;rsheet.focus();
+ if(reader.hidden){lockY=scrollY;const bs=document.body.style;bs.position="fixed";bs.top=-lockY+"px";bs.left="0";bs.right="0";bs.overflow="hidden"}
+ reader.hidden=false;rsheet.scrollTop=0;rsheet.focus({preventScroll:true});
 }
 document.addEventListener("click",e=>{const b=e.target.closest(".sl-b");if(!b)return;const w=b.closest(".slides"),N2=+w.dataset.n;let i=+(w.dataset.i||1);i=b.classList.contains("sl-n")?(i%N2)+1:((i+N2-2)%N2)+1;w.dataset.i=i;const im=w.querySelector("img");im.src=`slides/${w.dataset.id}/${String(i).padStart(2,"0")}.webp`;im.alt=`Slide ${i} of the presentation`;w.querySelector(".sl-c").textContent=`${i} / ${N2}`});
-function closeNote(){reader.hidden=true;document.body.style.overflow="";try{if(location.hash.startsWith("#note-"))history.replaceState(null,"",location.pathname+location.search)}catch(e){}if(lastFocus)lastFocus.focus()}
+let lockY=0;
+function closeNote(){reader.hidden=true;const bs=document.body.style;bs.position=bs.top=bs.left=bs.right=bs.overflow="";const de=document.documentElement,sb=de.style.scrollBehavior;de.style.scrollBehavior="auto";scrollTo(0,lockY);de.style.scrollBehavior=sb;try{if(location.hash.startsWith("#note-"))history.replaceState(null,"",location.pathname+location.search)}catch(e){}if(lastFocus)lastFocus.focus({preventScroll:true})}
 function openFromHash(){const h=decodeURIComponent(location.hash||"");if(!h.startsWith("#note-"))return;const n=N.find(n=>"#note-"+slug(n)===h);if(n)openNote(n.id)}
 addEventListener("hashchange",openFromHash);
 document.getElementById("rclose").addEventListener("click",closeNote);
