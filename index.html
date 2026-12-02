@@ -457,6 +457,35 @@ footer .fh{color:#c2d69a}
 .dark .plan button[aria-pressed=true],.dark .btn.solid{color:#1b1e17}
 .fnext{border-bottom-color:#363b2e!important}footer{border-top-color:#363b2e!important}
 .dark #net text{stroke:#23271e}
+
+/* hero: Entering Turing's Cathedral */
+.hero3{padding:0!important;align-items:center;justify-content:center;min-height:100svh!important}
+.hero3 .stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:3024/1694;width:max(100%,calc(100svh*1.785))}
+.hero3 .fbg{position:absolute;inset:0;background:url(img/facades.webp) center/100% 100% no-repeat}
+.hero3 .fbg.gl{animation:fbg .55s steps(1) 1}
+@keyframes fbg{0%{transform:none}20%{transform:translateX(-5px);filter:hue-rotate(25deg) saturate(1.4)}40%{transform:translateX(3px)}60%{transform:translateX(-1px)}100%{transform:none}}
+.hero3 h1{position:absolute;left:49.75%;width:33.9%;bottom:calc(100% - 45.5%);transform:translateX(-50%);margin:0}
+.hero3 .ttl{display:block;width:100%;height:auto}
+.hero3 .kick2{position:absolute;left:50%;top:48%;transform:translateX(-50%);white-space:nowrap;margin:0;font-size:clamp(14px,1.15vw,19px);letter-spacing:.04em;color:#4a4f45}
+.hero3 .kick2 i{font-style:normal;color:var(--sage);margin:0 .3em}
+.hero3 .cta{position:absolute;left:50%;top:55%;transform:translateX(-50%);display:flex;gap:12px;margin:0;white-space:nowrap}
+@media(max-width:800px){
+ .hero3{min-height:auto!important;padding:28px 0 36px!important}
+ .hero3 .stage{position:relative;left:auto;top:auto;transform:none;width:100%;aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;padding:26px 16px 0}
+ .hero3 .fbg{opacity:.35;background-size:cover}
+ .hero3 h1,.hero3 .kick2,.hero3 .cta{position:relative;left:auto;top:auto;bottom:auto;transform:none}
+ .hero3 h1{width:min(92%,420px)}
+ .hero3 .kick2{margin:16px 0 22px;font-size:13px;letter-spacing:0;white-space:normal;text-align:center}
+}
+
+nav{position:fixed!important;left:0;right:0;top:0;transition:transform .35s ease,opacity .35s ease}
+body.attop nav{transform:translateY(-100%);opacity:0}
+body.attop nav:focus-within{transform:none;opacity:1}
+
+.hero3 .tl2{gap:clamp(28px,3vw,48px)}
+.hero3 .tl2 a{font-weight:300;font-size:clamp(16px,1.25vw,20px);letter-spacing:.06em;color:#2e3f12;text-decoration:none;padding:4px 0;border-bottom:1px solid rgba(67,92,27,.45);transition:color .2s,border-color .2s}
+.hero3 .tl2 a::after{content:" ↓";font-weight:300;color:#7a8f4e}
+.hero3 .tl2 a:hover,.hero3 .tl2 a:focus-visible{color:#435c1b;border-color:#435c1b}
 </style>
 </head>
 <body>
@@ -465,14 +494,14 @@ footer .fh{color:#c2d69a}
 <ul><li><a href="#intent">About this site</a></li><li><a href="#passages">Reading key</a></li><li><a href="#map">Course map</a></li><li><a href="#network">Themes and notes</a></li><li><a href="#notes">The notes</a></li></ul>
 </div></nav>
 
-<header class="hero"><div class="wrap">
-<div class="htext">
-<h1 id="title"><img class="ttl" src="img/title.webp" width="1200" height="382" alt="Law in Turing's Cathedral. Resources and ideas for the Legal Informatics course"></h1>
-<p class="sub">The page of the Legal Informatics course at Luiss Guido Carli, <span class="nw">2026–27</span>: the perspective it proposed and the reflections shared with its students.</p>
-<div class="cta"><a class="btn solid" href="#intent">About this site</a><a class="btn" href="#notes">Read the notes</a></div>
+<header class="hero hero3"><div class="stage">
+<div class="fbg" aria-hidden="true"></div>
+<h1 id="title"><img class="ttl" src="img/title-c.webp" width="1994" height="720" alt="Law in Turing's Cathedral"></h1>
+<p class="kick2">Legal Informatics <i>·</i> Luiss Guido Carli <i>·</i> <span class="nw">2026–27</span></p>
+<div class="cta tl2"><a href="#intent">About this site</a><a href="#notes">Read the notes</a></div>
 </div>
-<div class="turing" role="img" aria-label="Alan Turing, portrait in green"><div class="base"></div><div class="s1"></div><div class="s2"></div></div>
-</div></header>
+<div class="turing" hidden><div class="base"></div><div class="s1"></div><div class="s2"></div></div>
+</header>
 
 <section class="band dark" id="intent"><div class="wrap">
 <h2 class="ititle">About this site</h2>
@@ -811,7 +840,7 @@ dotsEl.innerHTML=DOTS.map(([id,l])=>`<a href="#${id}" data-s="${id}"><i></i><spa
 function spy(){const y=scrollY+innerHeight*.4;let cur=DOTS[0][0];DOTS.forEach(([id])=>{if(secEl(id).offsetTop<=y)cur=id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=DOTS[DOTS.length-1][0];dotsEl.querySelectorAll("a").forEach(a=>a.setAttribute("aria-current",String(a.dataset.s===cur)))}
 addEventListener("scroll",spy,{passive:true});spy();
 /* Turing glitch at irregular intervals */
-const tg=document.querySelector(".turing");
+const tg=document.querySelector(".turing");{const f=document.querySelector(".fbg");if(f&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const go=()=>{f.classList.remove("gl");void f.offsetWidth;f.classList.add("gl");setTimeout(go,2600+Math.random()*4000)};setTimeout(go,900)}}
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
  const fire=()=>{tg.classList.remove("gl");void tg.offsetWidth;tg.classList.add("gl");setTimeout(fire,1800+Math.random()*3200)};
  setTimeout(fire,900);
@@ -849,5 +878,6 @@ overview();showPart("I");openFromHash();
 
 }
 </script>
+<script>(()=>{const h=document.querySelector(".hero");const f=()=>document.body.classList.toggle("attop",scrollY<h.offsetHeight*.55);f();addEventListener("scroll",f,{passive:true});addEventListener("resize",f)})();</script>
 </body>
 </html>
