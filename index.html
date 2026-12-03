@@ -114,7 +114,7 @@ li{line-height:1.18}
 #net .na{font-size:15px;font-weight:700}
 #net .tn,#net .nn{cursor:pointer;transition:opacity .25s}
 #net .tn.on text{font-weight:700}
-#net .tn:focus-visible,#net .nn:focus-visible{outline:none}
+#net .tn:focus,#net .nn:focus,#net .tn:focus-visible,#net .nn:focus-visible{outline:none}
 #net .tn:focus-visible circle,#net .nn:focus-visible circle{stroke:#000;stroke-width:3}
 #net .rl{fill:none;stroke:#6f8f5e;stroke-width:1.6;transition:opacity .25s;opacity:0}
 #net .nl{fill:none;stroke:#000;transition:opacity .25s}
@@ -494,6 +494,23 @@ body.attop nav[aria-label="Sections"]:focus-within{transform:none;opacity:1}
 .hero3 .tl2 a{font-weight:300;font-size:clamp(13px,1vw,16px);letter-spacing:.07em;color:#2e3f12;text-decoration:none;padding:4px 0;border-bottom:1px solid rgba(67,92,27,.45);transition:color .2s,border-color .2s}
 .hero3 .tl2 a::after{content:" ↓";font-weight:300;color:#7a8f4e}
 .hero3 .tl2 a:hover,.hero3 .tl2 a:focus-visible{color:#435c1b;border-color:#435c1b}
+.gkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px}.gkey span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.gkey i{width:11px;height:11px;border-radius:50%;display:inline-block}
+</style>
+<style>
+/* typographic tightening */
+body{line-height:1.26}
+.shead .lead{line-height:1.27}
+.panel{gap:5px!important;line-height:1.22!important}
+.panel .k{font-size:inherit!important;letter-spacing:.01em}
+.panel h3{margin-bottom:0!important}
+.panel h3+p,.panel h3+.by,.panel h3+.proj{margin-top:-4px!important}
+.panel ul{gap:3px!important}
+.panel .k+ul,.panel .k+.tags{margin-top:-1px}
+.card{line-height:1.22}
+#network.band{padding-block:clamp(24px,4vh,40px)!important}
+.gnote{font-size:13px;line-height:1.35;color:var(--soft);max-width:none;margin:12px 0 0}
+.gnote b{font-weight:600;color:var(--ink)}
+.dark .gnote{color:#a9b19c}.dark .gnote b{color:#e6ebdf}
 </style>
 </head>
 <body>
@@ -551,14 +568,15 @@ body.attop nav[aria-label="Sections"]:focus-within{transform:none;opacity:1}
 
 <section class="band" id="network"><div class="wrap">
 <div class="shead"><h2>Themes and notes</h2>
-<p class="lead">First the course themes, part by part. Then the notes: each student linked the course to a question of their own, and each note is drawn to the themes it takes up.</p></div>
-<div class="srow"><div class="steps" id="steps" role="group" aria-label="View"><button data-s="1" aria-pressed="true">1. Course themes</button><button data-s="2" aria-pressed="false">2. Themes and notes</button></div>
+<p class="lead">First the course: its themes and how they connect. Then the students' notes: each is drawn to the themes it takes up, and the network rearranges around their choices.</p></div>
+<div class="srow"><div class="steps" id="steps" role="group" aria-label="View"><button data-s="1" aria-pressed="true">1. The course</button><button data-s="2" aria-pressed="false">2. The students' notes</button></div>
 <div class="key" id="key"></div></div>
 <p class="finding" id="finding" hidden></p>
 <div class="grid2">
 <div class="frame fig" id="fig"><svg id="net" role="img" aria-label="Network of notes and the course themes they discuss"></svg></div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
 </div>
+<p class="gnote" id="gnote"></p>
 </div></section>
 
 <section class="band dark" id="notes"><div class="wrap">
@@ -583,7 +601,7 @@ body.attop nav[aria-label="Sections"]:focus-within{transform:none;opacity:1}
 <p class="fh">A page in progress</p>
 <p class="fbig">Not a closing summary, but a starting point.</p>
 <p>New notes are added as students complete them, and the reading key will be revised as the course evolves. Comments, objections and suggestions are welcome: write to the address below.</p>
-<p class="fupd">Last updated 1 December 2026 · <span id="fcount"></span></p>
+<p class="fupd">Last updated 3 December 2026 · <span id="fcount"></span></p>
 </div>
 <div class="wrap fgrid">
 <div class="fcol">
@@ -598,6 +616,7 @@ body.attop nav[aria-label="Sections"]:focus-within{transform:none;opacity:1}
 <div class="wrap fsmall"><p><b class="disc">Disclaimer</b> This is an experimental, unofficial page, not a website of Luiss Guido Carli. The notes are the work of their authors and are published as submitted. Portraits are adapted from the course slides and public sources. The reading key and the map of themes are interpretive reconstructions proposed for teaching purposes, not a history of the field.</p></div>
 </footer>
 
+<script src="js/d3-force.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
@@ -640,7 +659,7 @@ const T=[
  ["calc","Law as calculation","II"],["jm","Jurimetrics","II"],["doc","Legal documentation","II"],["logic","Logic and decision-making","II"],["pred","Statistical analysis and prediction","II"],
  ["ik","Information and knowledge","III"],["pa","Processes and automation","III"],["rds","Reasoning and decision support","III"],
  ["leg","Legislation","IV"],["padm","Public administration","IV"],["court","Courts and ODR","IV"],["prof","Legal professions","IV"],
- ["cle","Computational legal empiricism","V"],["ie","Information extraction","V"],["abm","Agent-based models","V"],["gis","Social GIS","V"],["sna","Social network analysis","V"],["cx","Complexity modelling","V"],
+ ["cle","Computational legal empiricism","V"],["ie","Information extraction","V"],["abm","Agent-based models","V"],["gis","Social GIS","V"],["sna","Network analysis","V"],["cx","Complexity modelling","V"],
  ["nl","Sanctions and damaging behaviour","VI"],["toc","Commons and social dilemmas","VI"],["eucn","Legal sources as networks","VI"],["crime","Criminal networks","VI"],["gig","Platform workers' rights","VI"],["ai4c","Child online protection","VI"],["tos","Unfair terms of service","VI"],["mis","Online misinformation","VI"]
 ].map(([id,label,part])=>({id,label,part,kind:"t"}));
 const TL=[["comp","ct"],["comp","ep"],["ep","css"],["ct","css"],["calc","jm"],["jm","doc"],["jm","logic"],["jm","pred"],["doc","ik"],["logic","rds"],["pred","rds"],["ik","pa"],["ik","leg"],["pa","leg"],["pa","padm"],["rds","padm"],["pa","court"],["rds","court"],["ik","prof"],["prof","ie"],
@@ -659,7 +678,7 @@ const N=[
  {id:"n4",slides:8,q:"Can statistical and network evidence of bid-rigging count as proof in competition law?",author:"Benedicte",title:"Computational tools for cartel detection in public procurement",
   sum:"How competition authorities use statistical screening, machine learning and network analysis to flag possible bid-rigging, with cases from Brazil, Switzerland and South Korea. The note then asks what such findings are worth as evidence under Article 101 TFEU: valuable leads that guide an investigation, but not proof of an infringement on their own.",
   links:["ep","pred","rds","padm","court","ie","sna","crime"]},
- {id:"n5",q:"When algorithms help decide who gets public money, what should the law require of them?",author:"Lourdes",title:"Public administration and computational tools in public procurement",
+ {id:"n5",slides:6,q:"When algorithms help decide who gets public money, what should the law require of them?",author:"Lourdes",title:"Public administration and computational tools in public procurement",
   sum:"Procurement as a testing ground for algorithmic governance. The note separates decision tools, which shape who wins a contract, from detection tools, which flag collusion risk, and reads both through Article 30 of the Italian Public Contracts Code, Council of State case law and EU standards on explanation. Its principle: the more an algorithm influences who gets public money, the more its criteria must be knowable and contestable.",
   links:["ep","pred","rds","leg","padm","court","cle","abm","sna","nl","eucn","crime"]},
  {id:"n6",short:"The value of an SPC for a combination product: an agent-based approach",q:"Can an agent-based computer simulation measure what a court's reading of patent law costs, and inform legal reasoning?",author:"Thilia",title:"The commercial value of an SPC for a combination product: an agent-based approach to section 39a of the Norwegian Patents Act",sum:"Norway's Supreme Court held that section 39a of the Patents Act does not allow a dependent claim to be limited on its own, leaving national patents that fall short of Article 3(a) of the SPC Regulation without a remedy. The note designs an agent-based model in which companies, the patent authority and generic producers react to that rule, to estimate what it costs combination SPCs. Its claim: a model can make concrete the policy considerations the Court left unclarified, informing legal judgment without replacing it.",links:["ep", "calc", "rds", "leg", "court", "cle", "abm", "nl", "crime"],slides:5},
@@ -672,15 +691,15 @@ const ncol=id=>NCOL[N.findIndex(n=>n.id===id)%NCOL.length],ngrey=id=>NGREY[N.fin
 const rel={};TL.forEach(([a,b])=>{(rel[a]??=new Set).add(b);(rel[b]??=new Set).add(a)});
 const used=new Set(N.flatMap(n=>n.links));
 
-document.getElementById("key").innerHTML=`<span><span class="ramp">${PARTS.map(p=>`<i style="background:${p.col}"></i>`).join("")}</span>A course theme, in its part</span><span class="nk"><span class="ramp">${N.map(n=>`<i style="background:${ncol(n.id)};border-color:#fff"></i>`).join("")}</span>A student's note, linked to the themes it discusses</span>`;
+document.getElementById("key").innerHTML=`<span class="gkey">${PARTS.map(p=>`<span><i style="background:${({I:"#c4ad78",II:"#c47f4e",III:"#a95f73",IV:"#5f73a3",V:"#4f8a52",VI:"#2f5d63"})[p.id]}"></i>${p.id} ${esc(p.s)}</span>`).join("")}</span>`;
 document.getElementById("cards").innerHTML=N.map(n=>`<div class="card" data-id="${n.id}" tabindex="0" role="button"><span class="by"><i class="dot" style="background:${ncol(n.id)}"></i>${esc(n.author)}</span><span class="t">${esc(n.short||n.title)}</span>${n.q?`<span class="q">${esc(n.q)}</span>`:`<span class="sum">${esc(n.sum)}</span>`}<button class="read" data-read="${n.id}">Read the note${n.slides?" · slides":""}</button></div>`).join("");
 
 const panel=document.getElementById("panel");
 let step=1,sel=null;
 function overview(){
  panel.innerHTML=step===1
- ?`<p class="k">View 1 of 2: the course themes</p><h3>${T.length} themes in six parts</h3><p>Each column is a part of the course, read from left to right as in the cathedral plan.</p><p>Select a theme to see the themes it connects to.</p>`
- :`<p class="k">View 2 of 2: themes and notes</p><h3>${N.length} notes on the course themes</h3><p>Each large dot in the bottom row is a note; its lines lead to the themes it discusses. Themes in grey are not yet taken up by any note.</p><p class="finding">${document.getElementById("finding").innerHTML}</p><p>Select a note or a theme for details.</p>`;
+ ?`<p class="k">View 1 of 2: the course themes</p><h3>${T.length} themes in six parts</h3><p>Each dot is a course theme, coloured by its part. Lines join themes the course connects; the bigger the dot, the more connections it has.</p><p>Select a theme to see its connections. Drag a dot to move the network.</p>`
+ :`<p class="k">View 2 of 2: themes and notes</p><h3>${N.length} notes on the course themes</h3><p>Each label is a student note; its lines lead to the themes it discusses. The bigger the dot, the more notes chose that theme; pale themes are not yet taken up. Notes that share themes are drawn close together.</p><p class="finding">${document.getElementById("finding").innerHTML}</p><p>Select a note or a theme for details.</p>`;
 }
 function showNote(n){
  const others=N.filter(o=>o!==n).map(o=>[o,o.links.filter(x=>n.links.includes(x)).length]).filter(x=>x[1]);
@@ -697,62 +716,90 @@ const svg=document.getElementById("net"),fig=document.getElementById("fig");
 const NS="http://www.w3.org/2000/svg";
 let W=0,pos={},narrow=false;
 const wrap=(s,n)=>{const w=s.split(" "),out=[];let l="";w.forEach(x=>{if((l+" "+x).trim().length>n&&l){out.push(l);l=x}else l=(l+" "+x).trim()});out.push(l);return out};
-function draw(){
- W=fig.clientWidth;narrow=W<640;
- const P=PARTS.map(p=>({...p,ts:T.filter(t=>t.part===p.id)}));
- let H,h="";pos={};
- if(!narrow){
-  const sec=document.getElementById("network"),hdr=fig.getBoundingClientRect().top-sec.getBoundingClientRect().top,avail=innerHeight-document.querySelector("nav").offsetHeight-hdr-48;
-  const mx=18,cw=(W-mx*2)/6,top=84,row=innerWidth>=900&&innerHeight>=640?Math.max(34,Math.min(50,(avail-top-(step===2?130:10))/8)):50,maxR=Math.max(...P.map(p=>p.ts.length));
-  const lw=Math.floor((cw-26)/7.3);let colEnd=0;
-  P.forEach(p=>{let y=top;p.ts.forEach(t=>{const n=wrap(t.label,lw).length;pos[t.id]={y:y+14};y+=Math.max(row,n*16+8)});colEnd=Math.max(colEnd,y)});
-  const bandY=colEnd+(step===2?42:0);H=bandY+(step===2?48:10);
-  P.forEach((p,i)=>{const x=mx+i*cw+8;
-   h+=`<text x="${x}" y="24" class="pn">${p.id}</text>`+wrap(p.s,Math.floor((cw-12)/9.4)).map((l,k)=>`<text x="${x}" y="${47+k*19}" class="ph">${esc(l)}</text>`).join("");
-   if(i)h+=`<line x1="${mx+i*cw-4}" y1="8" x2="${mx+i*cw-4}" y2="${colEnd-10}" stroke="#e3e8df"/>`;
-   p.ts.forEach(t=>{pos[t.id]={x:x+5,y:pos[t.id].y,lx:x+16,lw}});
-  });
-  N.forEach((n,i)=>{pos[n.id]={x:W*(i+1)/(N.length+1),y:bandY+8}});
- }else{
-  let y=10;const lx=34;
-  P.forEach(p=>{h+=`<text x="10" y="${y+18}" class="pn">${p.id}</text><text x="34" y="${y+18}" class="ph">${esc(p.s)}</text>`;y+=34;
-   p.ts.forEach(t=>{pos[t.id]={x:20,y:y+8,lx,lw:Math.floor((W-(step===2?110:50))/7.3)};y+=wrap(t.label,pos[t.id].lw).length>1?34:26});y+=10});
-  H=y;N.forEach((n,i)=>{pos[n.id]={x:W-30,y:H*(i+1)/(N.length+1)}});
- }
+let sim=null,built="";const mem={};
+const GCOL={I:"#c4ad78",II:"#c47f4e",III:"#a95f73",IV:"#5f73a3",V:"#4f8a52",VI:"#2f5d63"};
+const TLG=TL.filter(([a,b])=>!["gig|ai4c","ct|css","tos|prof"].includes(a+"|"+b));
+const tdeg={};TLG.forEach(([a,b])=>{tdeg[a]=(tdeg[a]||0)+1;tdeg[b]=(tdeg[b]||0)+1});
+const SVGNS="http://www.w3.org/2000/svg",mk=(t,a,p)=>{const e=document.createElementNS(SVGNS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+function draw(force){
+ W=fig.clientWidth;narrow=W<640;const key=W+"|"+step;
+ if(key===built&&sim&&!force){paint();return}built=key;if(sim)sim.stop();
+ const wide=!narrow,P=PARTS.map(p=>p.id);
+ const side=innerWidth>=1000,H=wide?Math.round(side?Math.max(420,Math.min(W*.66,innerHeight-375)):Math.max(520,W*.72)):Math.round(W*(step===2?1.95:1.75));
  fig.style.height=H+"px";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
- let links="";
- if(step===2)N.forEach(n=>n.links.forEach(id=>{const a=pos[n.id],b=pos[id];
-  const d=narrow?`M${a.x},${a.y} C${a.x-80},${a.y} ${b.x+120},${b.y} ${b.x+6},${b.y}`:`M${a.x},${a.y} C${a.x},${a.y-90} ${b.x},${b.y+90} ${b.x},${b.y+7}`;
-  links+=`<path class="nl" data-n="${n.id}" data-t="${id}" d="${d}"/>`}));
- const rels=TL.map(([a,b])=>{const A=pos[a],B=pos[b];const bend=narrow?Math.min(120,Math.abs(A.y-B.y)*.5+20):-Math.min(80,Math.abs(A.x-B.x)*.25+20);
-  const d=narrow?`M${A.x},${A.y} C${A.x-bend},${A.y} ${B.x-bend},${B.y} ${B.x},${B.y}`:`M${A.x},${A.y} C${A.x},${A.y+bend} ${B.x},${B.y+bend} ${B.x},${B.y}`;
-  return `<path class="rl" data-a="${a}" data-b="${b}" d="${d}"/>`}).join("");
- const tn=T.map(t=>{const p=pos[t.id],ls=wrap(t.label,p.lw);
-  return `<g class="tn" data-id="${t.id}" tabindex="0" role="button" aria-label="${esc(t.label)}"><rect x="${p.x-10}" y="${p.y-12}" width="${p.lw*7.2+30}" height="${ls.length*15+10}" fill="transparent"/><circle cx="${p.x}" cy="${p.y}" r="6" fill="${pcol[t.part]}" stroke="#2e3f12" stroke-width=".8"/>${ls.map((l,k)=>`<text x="${p.lx}" y="${p.y+5+k*17}">${esc(l)}</text>`).join("")}</g>`}).join("");
- const nn=step===2?N.map(n=>{const p=pos[n.id];return `<g class="nn" data-id="${n.id}" tabindex="0" role="button" aria-label="Note by ${esc(n.author)}"><circle cx="${p.x}" cy="${p.y}" r="13" fill="${ncol(n.id)}" stroke="#fff" stroke-width="3"/><text x="${p.x}" y="${narrow?p.y+30:p.y+34}" text-anchor="middle" class="na" style="fill:${ncol(n.id)}">${esc(n.author)}</text></g>`}).join(""):"";
- svg.innerHTML=`<g>${h}</g><g>${rels}</g><g>${links}</g><g>${tn}</g><g>${nn}</g>`;
+ document.getElementById("gnote").innerHTML=step===1
+  ?"<b>What the graph shows.</b> The 30 themes of the programme, linked where the course connects them. Dot size is the number of connections of each theme (its degree): the largest dots are the themes that hold the programme together."
+  :"<b>What the graph shows.</b> The eight notes and the themes they discuss. Dot size is the number of notes that take up a theme (its degree in the notes–themes network). The layout draws notes that share themes close together; pale themes are not yet taken up.";
+ const fs=wide?13:11,ef=wide?13:11.5,tw=t=>t.length*fs*.55;
+ const cnt={};N.forEach(n=>n.links.forEach(l=>cnt[l]=(cnt[l]||0)+1));
+ const tr=t=>step===1?(wide?3.5+(tdeg[t.id]||1)*1.35:3+(tdeg[t.id]||1)*1.05):(cnt[t.id]?(wide?4.5+(cnt[t.id]-1)*3.4:3.8+(cnt[t.id]-1)*2.7):(wide?3.5:3));
+ const nodes=T.map(t=>{const r=tr(t),lines=wrap(t.label,wide?16:14);return{id:t.id,k:"t",lines,r,w:Math.max(2*r,...lines.map(tw)),h:2*r+lines.length*fs*1.15+6}});
+ if(step===2)N.forEach(n=>nodes.push({id:n.id,k:"n",label:n.author,w:n.author.length*ef*.6+24,h:ef+15}));
+ const by=Object.fromEntries(nodes.map(n=>[n.id,n]));
+ const links=step===1?TLG.map(([a,b])=>({source:by[a],target:by[b],a,b})):N.flatMap(n=>n.links.map(t=>({source:by[n.id],target:by[t],a:n.id,b:t})));
+ const m=wide?34:16,span=(wide?W:H)-2*m,anchor=id=>m+(P.indexOf(byId[id].part)+.5)/6*span;
+ nodes.forEach((n,i)=>{if(mem[n.id]){n.x=mem[n.id][0]*W;n.y=mem[n.id][1]*H}else if(n.k==="t"){const j=((i*37)%11)/11-.5;if(wide){n.x=anchor(n.id)+j*30;n.y=H/2+j*H*.6}else{n.y=anchor(n.id)+j*30;n.x=W/2+j*W*.6}}});
+ nodes.forEach(n=>{if(n.k==="t"&&mem[n.id]){n.hx=W*(.15+.7*mem[n.id][0]);n.hy=H*(.15+.7*mem[n.id][1])}else if(n.k==="t"){n.hx=W/2+(n.x-W/2)*.7;n.hy=H/2+(n.y-H/2)*.7}});
+ nodes.filter(n=>n.k==="n").forEach(n=>{const ts=byId[n.id].links.map(t=>by[t]);n.x=ts.reduce((s,t)=>s+t.x,0)/ts.length;n.y=ts.reduce((s,t)=>s+t.y,0)/ts.length});
+ const rect=al=>{for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const u=nodes[i],v=nodes[j],dx=v.x-u.x,dy=v.y-u.y,ox=(u.w+v.w)/2+12-Math.abs(dx),oy=(u.h+v.h)/2+10-Math.abs(dy);
+  if(ox>0&&oy>0){if(ox/(u.w+v.w)<oy/(u.h+v.h)){const q=(dx<0?-1:1)*ox*.5;u.vx-=q;v.vx+=q}else{const q=(dy<0?-1:1)*oy*.5;u.vy-=q;v.vy+=q}}}};
+ const s1=step===1;
+ sim=d3.forceSimulation(nodes)
+  .force("link",d3.forceLink(links).distance(s1?(wide?W*.08:W*.16):(wide?W*.16:W*.27)).strength(s1?.45:.3))
+  .force("charge",d3.forceManyBody().strength(n=>n.k==="t"&&step===2&&!cnt[n.id]?-40:n.k==="n"?(wide?-900:-400):(wide?(s1?-420:-300):-160)).distanceMax(W*.7))
+  .force("x",d3.forceX(n=>wide&&n.k==="t"?anchor(n.id):W/2).strength(n=>wide&&n.k==="t"?(s1?.035:.015):.02))
+  .force("y",d3.forceY(n=>!wide&&n.k==="t"?anchor(n.id):H/2).strength(n=>!wide&&n.k==="t"?(s1?.035:.015):(wide?.03:.01)))
+  .force("home",()=>{if(step!==2)return;nodes.forEach(n=>{if(n.k==="t"&&!cnt[n.id]&&n.hx!=null){n.vx+=(n.hx-n.x)*.06;n.vy+=(n.hy-n.y)*.06}})})
+  .force("rect",rect).force("walls",()=>{nodes.forEach(n=>{const l=m+n.w/2,r=W-m-n.w/2,t=m+n.h/2,b=H-m-n.h/2;if(n.x<l)n.vx+=(l-n.x)*.3;if(n.x>r)n.vx-=(n.x-r)*.3;if(n.y<t)n.vy+=(t-n.y)*.3;if(n.y>b)n.vy-=(n.y-b)*.3})}).velocityDecay(.38).alphaDecay(.02).stop();
+ svg.innerHTML="";
+ const gL=mk("g",{},svg),gT=mk("g",{},svg),gNn=mk("g",{},svg);
+ const lines=links.map(l=>({l,e:mk("line",{class:"lk","data-a":l.a,"data-b":l.b,stroke:"#9aa093","stroke-width":1.1},gL)}));
+ nodes.forEach(n=>{let g;
+  if(n.k==="t"){const t=byId[n.id],c=GCOL[t.part],off=step===2&&!cnt[n.id];n.cy=-n.h/2+n.r+2;
+   g=mk("g",{class:"tn","data-id":n.id,tabindex:0,role:"button","aria-label":t.label},gT);
+   mk("circle",{class:"ring",cy:n.cy,r:n.r+5,fill:"none",stroke:"#2e3f12","stroke-width":1.8,opacity:0},g);
+   mk("circle",{cy:n.cy,r:n.r,fill:off?"#fff":c,stroke:off?c:"#fff","stroke-width":off?1.4:1.5},g);
+   const tx=mk("text",{y:n.cy+n.r+fs*.85+2,"text-anchor":"middle","font-size":fs,style:`font-size:${fs}px`,fill:off?"#8f968a":"#111410","font-weight":step===2&&cnt[n.id]>=4?600:400,stroke:"#fff","stroke-width":3,"paint-order":"stroke","stroke-linejoin":"round"},g);
+   n.lines.forEach((ln,i)=>{mk("tspan",{x:0,dy:i?fs*1.15:0},tx).textContent=ln})}
+  else{n.cy=0;g=mk("g",{class:"nn","data-id":n.id,tabindex:0,role:"button","aria-label":"Note by "+n.label},gNn);
+   mk("rect",{x:-n.w/2,y:-n.h/2,width:n.w,height:n.h,rx:n.h/2,fill:"#fff",stroke:"#8f968a","stroke-width":1.2},g);
+   const tx=mk("text",{x:0,"text-anchor":"middle","dominant-baseline":"central","font-size":ef,style:`font-size:${ef}px`,fill:"#111410","font-weight":500},g);tx.textContent=n.label}
+  n.g=g;g.style.cursor="grab";
+  let st=null,mv=false;
+  g.addEventListener("pointerdown",e=>{st=[e.clientX,e.clientY];mv=false;if(e.pointerType==="mouse")g.setPointerCapture(e.pointerId)});
+  g.addEventListener("pointermove",e=>{if(!st)return;if(!mv&&Math.hypot(e.clientX-st[0],e.clientY-st[1])<(e.pointerType==="mouse"?5:12))return;
+   if(!mv){mv=true;if(e.pointerType!=="mouse")g.setPointerCapture(e.pointerId);sim.alphaTarget(.25).restart()}
+   const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());n.fx=q.x;n.fy=q.y});
+  const up=()=>{if(!st)return;st=null;if(mv){n.fx=n.fy=null;sim.alphaTarget(0);svg.dataset.drag=1;setTimeout(()=>delete svg.dataset.drag,60)}};
+  g.addEventListener("pointerup",up);g.addEventListener("pointercancel",()=>{st=null;n.fx=n.fy=null;sim.alphaTarget(0)});
+ });
+ const clamp=()=>nodes.forEach(n=>{n.x=Math.max(m*.3+n.w/2,Math.min(W-m*.3-n.w/2,n.x));n.y=Math.max(8+n.h/2,Math.min(H-8-n.h/2,n.y))});
+ const tick=()=>{clamp();lines.forEach(({l,e})=>{e.setAttribute("x1",l.source.x);e.setAttribute("y1",l.source.y+l.source.cy);e.setAttribute("x2",l.target.x);e.setAttribute("y2",l.target.y+l.target.cy)});
+  nodes.forEach(n=>{n.g.setAttribute("transform",`translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`);mem[n.id]=[n.x/W,n.y/H]})};
+ sim.on("tick",tick);
+ for(let i=0;i<(Object.keys(mem).length?5:40);i++)sim.tick();tick();sim.alpha(.9);
+ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();sim.restart()}},{threshold:.15});io.observe(svg);
  paint();
 }
 function paint(){
- const s=sel&&byId[sel];
+ const s=sel&&byId[sel],cnt={};N.forEach(n=>n.links.forEach(l=>cnt[l]=1));
  const hiT=new Set(),hiN=new Set();
- if(s&&s.kind==="t"){hiT.add(s.id);(rel[s.id]||[]).forEach(x=>hiT.add(x));N.forEach(n=>{if(n.links.includes(s.id))hiN.add(n.id)})}
+ if(s&&s.kind==="t"){hiT.add(s.id);if(step===1)TLG.forEach(([a,b])=>{if(a===s.id)hiT.add(b);if(b===s.id)hiT.add(a)});N.forEach(n=>{if(n.links.includes(s.id))hiN.add(n.id)})}
  if(s&&s.kind==="n"){hiN.add(s.id);s.links.forEach(x=>hiT.add(x))}
- svg.querySelectorAll(".tn").forEach(g=>{const id=g.dataset.id;g.style.opacity=s?(hiT.has(id)?1:.15):(step===2&&!used.has(id)?.35:1);g.classList.toggle("on",id===sel)});
- svg.querySelectorAll(".nn").forEach(g=>{const on=s&&hiN.has(g.dataset.id);g.style.opacity=s?(on?1:.12):1;const c=g.querySelector("circle");c.setAttribute("r",on?16:13)});
- svg.querySelectorAll(".rl").forEach(p=>{p.style.opacity=s&&s.kind==="t"&&(p.dataset.a===sel||p.dataset.b===sel)?1:0});
- svg.querySelectorAll(".nl").forEach(p=>{const on=s?(s.kind==="n"?p.dataset.n===sel:p.dataset.t===sel):false;p.style.stroke=on?ncol(p.dataset.n):ngrey(p.dataset.n);p.style.opacity=s?(on?.95:.05):.55;p.style.strokeWidth=on?2.4:1.1});
+ svg.querySelectorAll(".tn").forEach(g=>{const id=g.dataset.id;g.style.opacity=s?(hiT.has(id)?1:.15):(step===2&&!cnt[id]?.55:1);g.querySelector(".ring").setAttribute("opacity",id===sel?1:0)});
+ svg.querySelectorAll(".nn").forEach(g=>{const id=g.dataset.id,on=hiN.has(id),me=id===sel;g.style.opacity=s?(on?1:.15):1;const r=g.querySelector("rect");r.setAttribute("stroke",me?"#2e3f12":"#8f968a");r.setAttribute("stroke-width",me?2.4:1.2);r.setAttribute("fill",me?"#eef2e4":"#fff")});
+ svg.querySelectorAll(".lk").forEach(p=>{const a=p.dataset.a,b=p.dataset.b,on=!!s&&(s.kind==="t"?(a===sel||b===sel):a===sel);p.style.opacity=s?(on?1:.05):(step===1?.55:.45);p.setAttribute("stroke",on?"#2e3f12":"#9aa093");p.setAttribute("stroke-width",on?2:1.1)});
  document.querySelectorAll(".nk").forEach(e=>e.style.display=step===2?null:"none");
  document.querySelectorAll(".card").forEach(c=>c.style.borderColor=c.dataset.id===sel?"#2e3f12":"");
  document.querySelectorAll("#steps button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.s===step)));
 }
 function pick(id){const d=byId[id];if(d.kind==="n"&&step===1){step=2;draw()}sel=id;d.kind==="n"?showNote(d):showTheme(d);paint()}
 function setStep(s){step=s;sel=null;overview();draw()}
-svg.addEventListener("click",e=>{const g=e.target.closest("[data-id]");if(g)pick(g.dataset.id);else{sel=null;overview();paint()}});
+svg.addEventListener("click",e=>{if(svg.dataset.drag)return;const g=e.target.closest("[data-id]");if(g){if(sel===g.dataset.id){sel=null;overview();paint()}else pick(g.dataset.id)}else{sel=null;overview();paint()}});
 svg.addEventListener("keydown",e=>{const g=e.target.closest("[data-id]");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(g.dataset.id)}});
 document.getElementById("steps").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setStep(+b.dataset.s)});
 document.getElementById("cards").addEventListener("keydown",e=>{const c=e.target.closest(".card");if(c&&e.target===c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();c.click()}});
-document.getElementById("cards").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;pick(c.dataset.id);fig.scrollIntoView({block:"center"})});
+document.getElementById("cards").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;openNote(c.dataset.id)});
 
 /* timeline: a suggested genealogy */
 const PHOTO={has:()=>true};
