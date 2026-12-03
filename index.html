@@ -510,7 +510,7 @@ body{line-height:1.26}
 #network.band{padding-block:clamp(24px,4vh,40px)!important}#notes.band{padding-block:clamp(26px,5.2vh,62px)!important}
 .gnote{font-size:13px;line-height:1.35;color:var(--soft);max-width:none;margin:12px 0 0}
 .gnote b{font-weight:600;color:var(--ink)}
-@media(min-width:801px){#notes .shead,#network .shead{grid-template-columns:minmax(0,1fr)!important;row-gap:8px!important}#notes .shead .lead,#network .shead .lead{max-width:72ch!important}#notes .shead,#network .shead{margin-bottom:clamp(10px,1.8vh,18px)!important;padding-bottom:clamp(10px,1.6vh,16px)!important}}
+@media(min-width:801px){.shead{grid-template-columns:minmax(0,1fr)!important;row-gap:8px!important}.shead .lead{max-width:var(--leadw,72ch)!important}#passages .shead{--leadw:none}.shead{margin-bottom:clamp(10px,1.8vh,18px)!important;padding-bottom:clamp(10px,1.6vh,16px)!important}}
 footer{background:#fff!important;color:var(--ink)!important;border-top:1px solid var(--line)!important}
 footer p,footer b,footer a,footer h2,footer h3,footer div{color:var(--ink)!important}
 footer .fh,footer .k,footer .kick,footer [class*="lbl"]{color:var(--moss)!important}
