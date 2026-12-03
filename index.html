@@ -602,7 +602,7 @@ body{line-height:1.26}
 <p class="fh">A page in progress</p>
 <p class="fbig">Not a closing summary, but a starting point.</p>
 <p>New notes are added as students complete them, and the reading key will be revised as the course evolves. Comments, objections and suggestions are welcome: write to the address below.</p>
-<p class="fupd">Last updated 3 December 2026 · <span id="fcount"></span></p>
+
 </div>
 <div class="wrap fgrid">
 <div class="fcol">
@@ -883,7 +883,7 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: redu
  const nm=x=>`${x.p.s.toLowerCase()} (${x.p.id})`;
  document.getElementById("finding").innerHTML=`<b>What emerges so far:</b> the ${N.length} notes gather around ${top.map(nm).join(" and ")}`+`, while ${nm(low[0])} is the least explored.`;}
 /* course in figures */
-document.getElementById("fcount").textContent=N.length+" notes so far";document.getElementById("stats").innerHTML=[[PARTS.length,"parts, laid out as a cathedral"],[T.length,"themes, from computation to research cases"],[EV.filter(e=>!e.goal).length,"thinkers in the reading key"],[N.length,"notes written by students so far"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+{const fc=document.getElementById("fcount");if(fc)fc.textContent=N.length+" notes so far"}document.getElementById("stats").innerHTML=[[PARTS.length,"parts, laid out as a cathedral"],[T.length,"themes, from computation to research cases"],[EV.filter(e=>!e.goal).length,"thinkers in the reading key"],[N.length,"notes written by students so far"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
 /* nav height drives section sizing */
 const setNav=()=>document.documentElement.style.setProperty("--navh",document.querySelector("nav").offsetHeight+"px");
 setNav();addEventListener("resize",setNav);
