@@ -507,10 +507,10 @@ body{line-height:1.26}
 .panel ul{gap:3px!important}
 .panel .k+ul,.panel .k+.tags{margin-top:-1px}
 .card{line-height:1.22}
-#network.band{padding-block:clamp(24px,4vh,40px)!important}
+#network.band{padding-block:clamp(24px,4vh,40px)!important}#notes.band{padding-block:clamp(26px,5.2vh,62px)!important}
 .gnote{font-size:13px;line-height:1.35;color:var(--soft);max-width:none;margin:12px 0 0}
 .gnote b{font-weight:600;color:var(--ink)}
-@media(min-width:801px){#notes .shead,#network .shead{grid-template-columns:auto minmax(0,1fr)!important}#notes .shead .lead,#network .shead .lead{max-width:none!important}}
+@media(min-width:801px){#notes .shead,#network .shead{grid-template-columns:minmax(0,1fr)!important;row-gap:8px!important}#notes .shead .lead,#network .shead .lead{max-width:72ch!important}#notes .shead,#network .shead{margin-bottom:clamp(10px,1.8vh,18px)!important;padding-bottom:clamp(10px,1.6vh,16px)!important}}
 .dark .gnote{color:#a9b19c}.dark .gnote b{color:#e6ebdf}
 </style>
 </head>
@@ -726,7 +726,7 @@ function draw(force){
  W=fig.clientWidth;narrow=W<640;const key=W+"|"+step;
  if(key===built&&sim&&!force){paint();return}built=key;if(sim)sim.stop();
  const wide=!narrow,P=PARTS.map(p=>p.id);
- const side=innerWidth>=1000,H=wide?Math.round(side?Math.max(420,Math.min(W*.66,innerHeight-375)):Math.max(520,W*.72)):Math.round(W*(step===2?1.95:1.75));
+ const side=innerWidth>=1000,H=wide?Math.round(side?Math.max(420,Math.min(W*.66,innerHeight-396)):Math.max(520,W*.72)):Math.round(W*(step===2?1.95:1.75));
  fig.style.height=H+"px";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
  document.getElementById("gnote").innerHTML=step===1
   ?"<b>What the graph shows.</b> The 30 themes of the programme, linked where the course connects them. Dot size is the number of connections of each theme (its degree): the largest dots are the themes that hold the programme together."
