@@ -531,14 +531,13 @@ footer p.fh,footer .fh,#next .fnext p.fh{color:var(--moss)!important}footer b.di
 .band .grid2{flex:none!important}
 #ppanel{max-height:none!important;overflow:visible!important}
 @media (max-width:800px),(orientation:portrait) and (max-width:1200px){
- .hero3{display:flex!important;flex-direction:column;align-items:center;min-height:100vh!important;min-height:100lvh!important;padding:0!important;justify-content:center!important;overflow:hidden}
- .hero3 .stage{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;aspect-ratio:auto!important;display:flex;flex-direction:column;align-items:center;padding:0 16px!important;margin-top:-6vh}
+ .hero3{display:flex!important;flex-direction:column;align-items:center;min-height:100vh!important;min-height:max(100lvh,var(--scrh,100lvh))!important;padding:0!important;justify-content:flex-start!important;overflow:hidden}
+ .hero3 .stage{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;aspect-ratio:auto!important;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;height:100svh;padding:0 16px 9svh!important;margin:0!important}
  .hero3 h1,.hero3 .sub2{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;transform:none!important;z-index:1}
  .hero3 h1{width:min(92%,620px)!important}
  .hero3 .sub2{width:min(82%,545px)!important;margin-top:2px!important}
- .hero3 .fbg{position:absolute!important;inset:0!important;opacity:.38!important;background:url(img/facade-portrait.webp) center 46%/auto 78% no-repeat!important}
- .hero3>.cta{position:absolute!important;left:0!important;right:0!important;bottom:max(22px,4vh)!important;bottom:calc(100lvh - 100svh + max(22px,4svh))!important;transform:none!important;justify-content:center;margin:0!important;z-index:2}
- .hero3 .stage{margin-top:calc(-6vh - (100lvh - 100svh)/2)!important}
+ .hero3 .fbg{position:absolute!important;inset:0 0 auto 0!important;height:100vh;height:100svh;opacity:.38!important;background:url(img/facade-portrait.webp) center 46%/auto 78% no-repeat!important}
+ .hero3>.cta{position:absolute!important;left:0!important;right:0!important;bottom:auto!important;top:calc(100vh - 70px)!important;top:calc(100svh - 44px - max(22px,4svh))!important;transform:none!important;justify-content:center;margin:0!important;z-index:2}
 }
 
 #intent p{line-height:1.34}
@@ -963,6 +962,7 @@ overview();showPart("I");openFromHash();
 
 }
 </script>
-<script>(()=>{const h=document.querySelector(".hero");const f=()=>document.body.classList.toggle("attop",scrollY<h.offsetHeight*.55);f();addEventListener("scroll",f,{passive:true});addEventListener("resize",f)})();</script>
+<script>(()=>{const r=document.documentElement,sz=()=>r.style.setProperty("--scrh",Math.max(screen.height,innerHeight)+"px");sz();addEventListener("orientationchange",sz)})();
+(()=>{const h=document.querySelector(".hero");const f=()=>document.body.classList.toggle("attop",scrollY<h.offsetHeight*.55);f();addEventListener("scroll",f,{passive:true});addEventListener("resize",f)})();</script>
 </body>
 </html>
