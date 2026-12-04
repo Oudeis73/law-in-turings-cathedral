@@ -430,7 +430,7 @@ footer .fh{color:#c2d69a}
 .slink a{color:#c2d69a;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px;font-weight:600}
 .slink a:hover,.slink a:focus-visible{color:#fff}
 #map .frame{background:none!important;border:0!important;overflow:visible!important;align-items:center}
-#map .plan{width:min(92%,calc((100svh - var(--navh) - 300px)*2.083));margin:0 auto}
+#map .plan{width:min(92%,max(min(560px,92%),calc((100svh - var(--navh) - 300px)*2.083)));margin:0 auto}
 /* intent */
 #intent .ititle{font-size:clamp(34px,min(4vw,6.4vh),60px);line-height:.98;letter-spacing:-.03em;margin:0 0 clamp(18px,3.4vh,34px);max-width:none}
 #intent .ibody{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,72px);align-items:end}
@@ -530,6 +530,19 @@ footer p.fh,footer .fh,#next .fnext p.fh{color:var(--moss)!important}footer b.di
 .gnote{margin-top:20px!important}
 .band .grid2{flex:none!important}
 #ppanel{max-height:none!important;overflow:visible!important}
+@media(min-width:701px) and (max-width:1199px){
+ .ev[data-id="hol"]{flex-direction:row-reverse!important;align-items:center!important;transform:translate(calc(-100% + 11px),-50%)!important;gap:8px!important}
+ .ev[data-id="hol"] .l{text-align:right!important}
+ .ev[data-id="cle"] .l{position:relative;left:-36px;text-align:right}
+ .ev[data-id="loe"]{flex-direction:row!important;align-items:center!important;transform:translate(-11px,-50%)!important;gap:8px!important}
+ .ev[data-id="loe"] .l{text-align:left!important}
+ .tlane span{font-size:12.5px!important;max-width:15%!important}
+}
+@media(max-width:1100px){
+ nav[aria-label="Sections"] .wrap{gap:12px}
+ nav[aria-label="Sections"] a{font-size:14px!important}
+ nav[aria-label="Sections"] .brand,nav[aria-label="Sections"] b,nav[aria-label="Sections"] strong{font-size:15px!important}
+}
 @media (orientation:portrait) and (max-width:1200px){
  .hero3{display:flex!important;flex-direction:column;align-items:center;min-height:100vh!important;min-height:max(100lvh,var(--scrh,100lvh))!important;padding:0!important;justify-content:flex-start!important;overflow:hidden}
  .hero3 .stage{position:static!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;aspect-ratio:auto!important;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;height:100svh;padding:0 16px 9svh!important;margin:0!important}
@@ -849,11 +862,11 @@ const LINKS=[["lov","wea"],["wea","sch"],["sch","laz"],["wea","cle"],["sch","cle
 const LANES=["Thinking as computation","Science, society and complexity","Law and computation"],LY=[.14,.41,.65];
 const X=y=>y<=1920?.2+(y-1640)/(1910-1640)*.25:.52+(y-1940)/(2025-1940)*.42;
 const tl=document.getElementById("tl"),tev=document.getElementById("tlev"),arcs=document.getElementById("tlarcs");
-tev.innerHTML=EV.map((v,i)=>`<button class="ev${v.kind?" "+v.kind:""}${v.up?" up":""}${v.side==="r"?" right":v.side?" left":""}${v.goal?" goal":""}" data-i="${i}" aria-pressed="false" style="left:${X(v.y)*100}%;top:${LY[v.lane]*100}%"><span class="d"></span><span class="l${v.short?" w":""}"><b>${v.goal?"Today":v.y}</b>${esc(v.short||v.who.replace(" and colleagues"," et al."))}</span></button>`).join("");
+tev.innerHTML=EV.map((v,i)=>`<button class="ev${v.kind?" "+v.kind:""}${v.up?" up":""}${v.side==="r"?" right":v.side?" left":""}${v.goal?" goal":""}" data-i="${i}" data-id="${v.id}" aria-pressed="false" style="left:${X(v.y)*100}%;top:${LY[v.lane]*100}%"><span class="d"></span><span class="l${v.short?" w":""}"><b>${v.goal?"Today":v.y}</b>${esc(v.short||v.who.replace(" and colleagues"," et al."))}</span></button>`).join("");
 document.getElementById("taxis").innerHTML=[1650,1700,1750,1800,1850,1900,1950,1975,2000,2025].map(y=>`<i style="left:${X(y)*100}%">${y}</i>`).join("")+`<b style="left:${(X(1910)+X(1940))*50}%"></b>`;
 let cur=0;
 function drawArcs(){
- if(tl.clientWidth<=700){arcs.innerHTML="";return}
+ if(innerWidth<=700){arcs.innerHTML="";return}
  const W=tl.clientWidth,H=tl.clientHeight,pt=id=>{const v=EV.find(e=>e.id===id);return [X(v.y)*W,LY[v.lane]*H]};
  arcs.setAttribute("viewBox",`0 0 ${W} ${H}`);
  arcs.innerHTML=LINKS.map(([a,b])=>{const [x1,y1]=pt(a),[x2,y2]=pt(b),mx=(x1+x2)/2,lift=y1===y2?-Math.min(60,Math.abs(x2-x1)*.25+14):0;
