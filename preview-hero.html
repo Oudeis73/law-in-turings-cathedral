@@ -405,7 +405,7 @@ footer .fh{color:#c2d69a}
 .panel .refs li{margin-bottom:4px}
 #network .panel{max-height:calc(100svh - var(--navh) - 300px);overflow-y:auto;align-self:start}
 .panel .refs a{color:var(--moss);word-break:break-all}
-.panel .proj{margin:-2px 0 4px;font-size:14px;font-weight:700;color:var(--sage)}
+.panel .how{font-size:15px;line-height:1.32;margin:0 0 8px;padding-left:10px;border-left:3px solid var(--sage)}.panel .offl{font-size:14px;line-height:1.3;color:#5d6457;margin:0}.panel .tag.off{background:#fff;border:1px dashed #8f968a;color:#5d6457}.panel .proj{margin:-2px 0 4px;font-size:14px;font-weight:700;color:var(--sage)}
 .slides{margin:6px 0 22px}
 #rbody .sl-h{display:flex;justify-content:space-between;gap:12px;font-size:12px;line-height:1.2;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sage);margin:0 0 6px}
 .sl-v{position:relative;border:1px solid var(--line);background:#f3f3f0;aspect-ratio:16/9}
@@ -528,6 +528,7 @@ footer p.fh,footer .fh,#next .fnext p.fh{color:var(--moss)!important}footer b.di
 .grid2{gap:clamp(28px,3vw,52px)!important}
 .panel{padding:24px!important;gap:8px!important}
 .gnote{margin-top:20px!important}
+#fig{position:relative}#gtip{position:absolute;z-index:5;max-width:260px;background:#1b1e17;color:#e6ebdf;font-size:13px;line-height:1.32;padding:9px 11px;border-radius:6px;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}#gtip[hidden]{display:none}#gtip b{color:#c2d69a;font-weight:600}#gtip .tp{display:block;font-size:11.5px;letter-spacing:.04em;color:#a9b19c;margin-bottom:3px}
 .band .grid2{flex:none!important}
 #ppanel{max-height:none!important;overflow:visible!important}
 footer{padding-top:clamp(32px,5vh,56px)!important;padding-bottom:28px!important}
@@ -628,7 +629,7 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 <div class="key" id="key"></div></div>
 <p class="finding" id="finding" hidden></p>
 <div class="grid2">
-<div class="frame fig" id="fig"><svg id="net" role="img" aria-label="Network of notes and the course themes they discuss"></svg></div>
+<div class="frame fig" id="fig"><div id="gtip" hidden></div><svg id="net" role="img" aria-label="Network of notes and the course themes they discuss"></svg></div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
 </div>
 <p class="gnote" id="gnote"></p>
@@ -702,12 +703,12 @@ plan.addEventListener("click",e=>{const b=e.target.closest("button");if(b)showPa
 
 /* themes and notes: columns by course part, notes as a band */
 const T=[
- ["comp","Information processing","I"],["ct","Computational thinking","I"],["ep","Computation and science","I"],["css","Computational social science","I"],
- ["calc","Law as calculation","II"],["jm","Jurimetrics","II"],["doc","Legal documentation","II"],["logic","Logic and decision-making","II"],["pred","Statistical analysis and prediction","II"],
- ["ik","Information and knowledge","III"],["pa","Processes and automation","III"],["rds","Reasoning and decision support","III"],
- ["leg","Legislation","IV"],["padm","Public administration","IV"],["court","Courts and ODR","IV"],["prof","Legal professions","IV"],
- ["cle","Computational legal empiricism","V"],["ie","Information extraction","V"],["abm","Agent-based models","V"],["gis","Social GIS","V"],["sna","Network analysis","V"],["cx","Complexity modelling","V"],
- ["nl","Sanctions and damaging behaviour","VI"],["toc","Commons and social dilemmas","VI"],["eucn","Legal sources as networks","VI"],["crime","Criminal networks","VI"],["gig","Platform workers' rights","VI"],["ai4c","Child online protection","VI"],["tos","Unfair terms of service","VI"],["mis","Online misinformation","VI"]
+ ["comp","Computation as information processing","I"],["ct","Computational thinking","I"],["ep","Epistemology of computation","I"],["css","Computational social science","I"],
+ ["calc","Law as calculation","II"],["jm","Jurimetrics","II"],["doc","Legal information retrieval systems","II"],["logic","Logic and legal reasoning","II"],["pred","Statistical analysis and prediction","II"],
+ ["ik","Legal knowledge representation","III"],["pa","Automation of legal processes","III"],["rds","Decision support systems","III"],
+ ["leg","IT systems for legislation","IV"],["padm","IT systems for public administration","IV"],["court","IT systems for courts and ODR","IV"],["prof","IT systems for the legal professions","IV"],
+ ["cle","Computational legal empiricism","V"],["ie","Legal text mining","V"],["abm","Agent-based social simulation","V"],["gis","Social GIS","V"],["sna","Social and legal network analysis","V"],["cx","Complexity modelling","V"],
+ ["nl","Simulating sanctions and harmful behaviour","VI"],["toc","Simulating cooperation in the commons","VI"],["eucn","Network analysis of EU case law","VI"],["crime","Criminal network analysis and risk assessment","VI"],["gig","Data and nudges for platform workers","VI"],["ai4c","Detecting minors from touch gestures","VI"],["tos","Unfair terms of service detection","VI"],["mis","Simulating policies against misinformation","VI"]
 ].map(([id,label,part])=>({id,label,part,kind:"t"}));
 const TL=[["comp","ct"],["comp","ep"],["ep","css"],["ct","css"],["calc","jm"],["jm","doc"],["jm","logic"],["jm","pred"],["doc","ik"],["logic","rds"],["pred","rds"],["ik","pa"],["ik","leg"],["pa","leg"],["pa","padm"],["rds","padm"],["pa","court"],["rds","court"],["ik","prof"],["prof","ie"],
  ["cle","ep"],["cle","jm"],["cle","ie"],["cle","abm"],["cle","gis"],["cle","sna"],["cle","cx"],["abm","cx"],["sna","cx"],["css","abm"],["css","sna"],["gis","abm"],["pred","ie"],
@@ -738,15 +739,15 @@ const ncol=id=>NCOL[N.findIndex(n=>n.id===id)%NCOL.length],ngrey=id=>NGREY[N.fin
 const rel={};TL.forEach(([a,b])=>{(rel[a]??=new Set).add(b);(rel[b]??=new Set).add(a)});
 const used=new Set(N.flatMap(n=>n.links));
 
-document.getElementById("key").innerHTML=`<span class="gkey">${PARTS.map(p=>`<span><i style="background:${({I:"#c4ad78",II:"#c47f4e",III:"#a95f73",IV:"#5f73a3",V:"#4f8a52",VI:"#2f5d63"})[p.id]}"></i>${p.id} ${esc(p.s)}</span>`).join("")}</span>`;
+document.getElementById("key").innerHTML=`<span class="gkey"><span><i style="background:#8a6aa8"></i>Ideas and perspectives</span><span><i style="background:#557d34"></i>Methods</span><span><i style="background:#4f72a0"></i>Systems and applications</span><span><i style="background:#c0703f"></i>Research projects</span><span class="nk"><i style="background:#fff;border:1.2px solid #8f968a;border-radius:6px;width:18px"></i>Student note</span><span class="nk"><svg width="58" height="22" viewBox="0 0 58 22" aria-hidden="true"><circle cx="6" cy="11" r="4" fill="#9aa093"/><circle cx="20" cy="11" r="6.5" fill="#9aa093"/><circle cx="43" cy="11" r="10.5" fill="#9aa093"/></svg>1, 3, 6 notes take it up</span></span>`;
 document.getElementById("cards").innerHTML=N.map(n=>`<div class="card" data-id="${n.id}" tabindex="0" role="button"><span class="by"><i class="dot" style="background:${ncol(n.id)}"></i>${esc(n.author)}</span><span class="t">${esc(n.short||n.title)}</span>${n.q?`<span class="q">${esc(n.q)}</span>`:`<span class="sum">${esc(n.sum)}</span>`}<button class="read" data-read="${n.id}">Read the note${n.slides?" · slides":""}</button></div>`).join("");
 
 const panel=document.getElementById("panel");
 let step=1,sel=null;
 function overview(){
  panel.innerHTML=step===1
- ?`<p class="k">View 1 of 2: the course themes</p><h3>${T.length} themes in six parts</h3><p>Each dot is a course theme, coloured by its part. Lines join themes the course connects; the bigger the dot, the more connections it has.</p><p>Select a theme to see its connections. Drag a dot to move the network.</p>`
- :`<p class="k">View 2 of 2: themes and notes</p><h3>${N.length} notes on the course themes</h3><p>Each label is a student note; its lines lead to the themes it discusses. The bigger the dot, the more notes chose that theme; pale themes are not yet taken up. Notes that share themes are drawn close together.</p><p class="finding">${document.getElementById("finding").innerHTML}</p><p>Select a note or a theme for details.</p>`;
+ ?`<p class="k">View 1 of 2: the course themes</p><h3>${T.length} themes in six parts</h3><p>Colours tell ideas, methods, systems and research projects apart. Lines join what the course connects.</p><p>Select a theme to see its connections. Drag a dot to move the network.</p>`
+ :`<p class="k">View 2 of 2: themes and notes</p><h3>${N.length} notes on the course themes</h3><p>Each label is a student note; its lines lead to the themes it discusses. The bigger the dot, the more notes chose that theme; empty circles are themes no note takes up. Notes that share themes are drawn close together.</p><p class="k" style="margin-top:6px">Not taken up by any note (${T.filter(t=>!used.has(t.id)).length} of ${T.length})</p><p class="offl">${T.filter(t=>!used.has(t.id)).map(t=>esc(t.label)).join(" · ")}</p><p>Select a note or a theme for details.</p>`;
 }
 function showNote(n){
  const others=N.filter(o=>o!==n).map(o=>[o,o.links.filter(x=>n.links.includes(x)).length]).filter(x=>x[1]);
@@ -756,7 +757,7 @@ const RC={"nl": {"p": "Neminem laedere", "what": "An agent-based model of how pu
 function showTheme(c){
  const p=PARTS.find(p=>p.id===c.part),rs=[...(rel[c.id]||[])].map(id=>byId[id]),ns=N.filter(n=>n.links.includes(c.id));
  const rc=RC[c.id];
- panel.innerHTML=`<p class="k">Part ${p.id}. ${esc(p.t)}</p><h3>${esc(c.label)}</h3>${rc?`<p class="proj">${esc(rc.p)}</p><p class="rc">${esc(rc.what)}</p>${rc.r.length?`<ul class="refs">${rc.r.map(([r,d])=>`<li>${esc(r)}${d?` <a href="https://doi.org/${d}" target="_blank" rel="noopener">doi:${d}</a>`:""}</li>`).join("")}</ul>`:""}`:""}<p class="by">Connected themes</p><div class="tags">${rs.map(r=>`<span class="tag">${esc(r.label)}</span>`).join("")}</div><p class="by" style="margin-top:6px">${ns.length?"In the students' notes":"Not yet discussed in a note"}</p>${ns.length?`<p class="nlinks">${ns.map(n=>`<button class="read nlk" data-read="${n.id}"><i class="dot" style="background:${ncol(n.id)}"></i>${esc(n.author)}</button>`).join("")}</p>`:""}`;
+ panel.innerHTML=`<p class="k">Part ${p.id}. ${esc(p.t)}</p><h3>${esc(c.label)}</h3>${TIP[c.id]?`<p class="how">${esc(TIP[c.id])}</p>`:""}${rc?`<p class="proj">${esc(rc.p)}</p>${rc.r.length?`<ul class="refs">${rc.r.map(([r,d])=>`<li>${esc(r)}${d?` <a href="https://doi.org/${d}" target="_blank" rel="noopener">doi:${d}</a>`:""}</li>`).join("")}</ul>`:""}`:""}<p class="by">Connected themes</p><div class="tags">${rs.map(r=>`<span class="tag">${esc(r.label)}</span>`).join("")}</div><p class="by" style="margin-top:6px">${ns.length?"In the students' notes":"Not yet discussed in a note"}</p>${ns.length?`<p class="nlinks">${ns.map(n=>`<button class="read nlk" data-read="${n.id}"><i class="dot" style="background:${ncol(n.id)}"></i>${esc(n.author)}</button>`).join("")}</p>`:""}`;
 }
 
 const svg=document.getElementById("net"),fig=document.getElementById("fig");
@@ -764,6 +765,9 @@ const NS="http://www.w3.org/2000/svg";
 let W=0,pos={},narrow=false;
 const wrap=(s,n)=>{const w=s.split(" "),out=[];let l="";w.forEach(x=>{if((l+" "+x).trim().length>n&&l){out.push(l);l=x}else l=(l+" "+x).trim()});out.push(l);return out};
 let sim=null,built="";const mem={};
+const CAT={comp:"i",ct:"i",ep:"i",css:"i",calc:"i",jm:"i",cle:"i",doc:"s",logic:"m",pred:"m",ik:"m",ie:"m",abm:"m",gis:"m",sna:"m",cx:"m",pa:"s",rds:"s",leg:"s",padm:"s",court:"s",prof:"s"},CCOL={i:"#8a6aa8",m:"#557d34",s:"#4f72a0",p:"#c0703f"},ccol=id=>CCOL[CAT[id]||"p"];
+const TIP={"comp": "Seeing computers as machines that process information helps understand what can, and cannot, be automated in law.", "ct": "Computational thinking helps break legal problems down into steps that algorithms can handle.", "ep": "Simulation and data analysis can help produce new knowledge, in law as in the other sciences.", "css": "Large-scale data and computational models can help study how people actually behave in relation to rules.", "calc": "The idea that reasoning is reckoning (Hobbes, Leibniz) suggests that legal reasoning, too, can be partly computed.", "jm": "Quantitative and logical methods can help analyse legal problems with the rigour of science (Loevinger, 1949).", "doc": "Legal databases and search engines, built on information retrieval, can help store, index and find legal texts.", "logic": "Formal logic can help represent norms and check the consistency of legal reasoning.", "pred": "Statistics and machine learning can help measure legal phenomena and forecast outcomes.", "ik": "Knowledge representation can help make legal knowledge usable by machines.", "pa": "Process automation can help make legal and administrative procedures faster and more consistent.", "rds": "Decision support systems can help judges, officials and lawyers reason and decide.", "leg": "Natural language processing and network analysis can help draft, analyse and evaluate legislation.", "padm": "Machine learning and automated decision systems can help public administrations decide and act, and raise new questions of accountability.", "court": "Case management systems and online dispute resolution can help courts handle cases and widen access to justice.", "prof": "Search engines, document automation and machine learning can help lawyers search, draft and analyse.", "cle": "Simulation, network analysis and machine learning can help study law empirically: how it emerges, how it is applied, what effects it has.", "ie": "Natural language processing can help extract structured information from legal texts.", "abm": "Agent-based models can help explore how individual behaviour under rules produces collective effects.", "gis": "Spatial data and maps can help see where legal and social phenomena occur, and why.", "sna": "Network analysis can help reveal the relations between people, organisations or legal sources.", "cx": "Complexity science can help understand law and society as adaptive systems, where small causes may have large effects.", "nl": "Agent-based simulation can help explore how punishment and social learning shape harmful behaviour, and test the deterrent effect of sanctions.", "toc": "Simulation can help show how individual choices, time and sanctions drive cooperation, or the overuse of shared resources.", "eucn": "Network analysis and visual analytics can help reveal how EU judgments cite one another, and connect case law, legislation and scholarship.", "crime": "Network analysis and machine learning can help identify the structure of criminal networks and support judges in assessing social dangerousness.", "gig": "Data mining on data collected from platform workers can help bring unfair practices to light, and test reputation and nudges as forms of techno-regulation.", "ai4c": "Machine learning on touch gestures can help tell minors from adults online and support child protection.", "tos": "Machine learning can help detect potentially unfair clauses in online terms of service, supporting consumers and regulators.", "mis": "Agent-based models and reinforcement learning can help test regulatory strategies against misinformation before they are applied."};
+const tipText=id=>{if(!TIP[id])return"";const p=PARTS.find(x=>x.id===byId[id].part);return `<span class="tp">Part ${p.id} · ${esc(p.s)}</span><b>${esc(byId[id].label)}</b><br>${esc(TIP[id])}`};
 const GCOL={I:"#c4ad78",II:"#c47f4e",III:"#a95f73",IV:"#5f73a3",V:"#4f8a52",VI:"#2f5d63"};
 const TLG=TL.filter(([a,b])=>!["gig|ai4c","ct|css","tos|prof"].includes(a+"|"+b));
 const tdeg={};TLG.forEach(([a,b])=>{tdeg[a]=(tdeg[a]||0)+1;tdeg[b]=(tdeg[b]||0)+1});
@@ -775,11 +779,11 @@ function draw(force){
  const side=innerWidth>=1000,H=wide?Math.round(side?Math.max(540,Math.min(W*.64,660)):Math.max(520,W*.72)):Math.round(W*(step===2?1.95:1.75));
  fig.style.height=H+"px";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
  document.getElementById("gnote").innerHTML=step===1
-  ?"<b>What the graph shows.</b> The 30 themes of the programme, linked where the course connects them. Dot size is the number of connections of each theme (its degree): the largest dots are the themes that hold the programme together."
-  :"<b>What the graph shows.</b> The eight notes and the themes they discuss. Dot size is the number of notes that take up a theme (its degree in the notes–themes network). The layout draws notes that share themes close together; pale themes are not yet taken up.";
+  ?"<b>What the graph shows.</b> The themes of the programme, coloured by their nature: ideas and perspectives, methods, systems and applications, research projects. Lines join what the course connects. All dots have the same size: this view shows only how the course holds its themes together."
+  :"<b>What the graph shows.</b> The eight notes, linked to the ideas, methods, systems and research projects they discuss. Here dot size has one meaning: how many notes take up that theme. The layout draws notes that share themes close together. Empty circles mark themes that no note takes up: what the course offers and the notes have left aside, so far.";
  const fs=wide?13:11,ef=wide?13:11.5,tw=t=>t.length*fs*.55;
  const cnt={};N.forEach(n=>n.links.forEach(l=>cnt[l]=(cnt[l]||0)+1));
- const tr=t=>step===1?(wide?3.5+(tdeg[t.id]||1)*1.35:3+(tdeg[t.id]||1)*1.05):(cnt[t.id]?(wide?4.5+(cnt[t.id]-1)*3.4:3.8+(cnt[t.id]-1)*2.7):(wide?3.5:3));
+ const tr=t=>step===1?(wide?6:5):cnt[t.id]?(wide?4.5+(cnt[t.id]-1)*3.4:3.8+(cnt[t.id]-1)*2.7):(wide?5:4.2);
  const nodes=T.map(t=>{const r=tr(t),lines=wrap(t.label,wide?16:14);return{id:t.id,k:"t",lines,r,w:Math.max(2*r,...lines.map(tw)),h:2*r+lines.length*fs*1.15+6}});
  if(step===2)N.forEach(n=>nodes.push({id:n.id,k:"n",label:n.author,w:n.author.length*ef*.6+24,h:ef+15}));
  const by=Object.fromEntries(nodes.map(n=>[n.id,n]));
@@ -802,16 +806,19 @@ function draw(force){
  const gL=mk("g",{},svg),gT=mk("g",{},svg),gNn=mk("g",{},svg);
  const lines=links.map(l=>({l,e:mk("line",{class:"lk","data-a":l.a,"data-b":l.b,stroke:"#9aa093","stroke-width":1.1},gL)}));
  nodes.forEach(n=>{let g;
-  if(n.k==="t"){const t=byId[n.id],c=GCOL[t.part],off=step===2&&!cnt[n.id];n.cy=-n.h/2+n.r+2;
+  if(n.k==="t"){const t=byId[n.id],c=ccol(n.id),off=step===2&&!cnt[n.id];n.cy=-n.h/2+n.r+2;
    g=mk("g",{class:"tn","data-id":n.id,tabindex:0,role:"button","aria-label":t.label},gT);
    mk("circle",{class:"ring",cy:n.cy,r:n.r+5,fill:"none",stroke:"#2e3f12","stroke-width":1.8,opacity:0},g);
-   mk("circle",{cy:n.cy,r:n.r,fill:off?"#fff":c,stroke:off?c:"#fff","stroke-width":off?1.4:1.5},g);
+   mk("circle",{cy:n.cy,r:n.r,fill:off?"#fff":c,stroke:off?c:"#fff","stroke-width":off?1.6:1.5,"stroke-dasharray":off?"2.5 2":"none"},g);
    const tx=mk("text",{y:n.cy+n.r+fs*.85+2,"text-anchor":"middle","font-size":fs,style:`font-size:${fs}px`,fill:off?"#8f968a":"#111410","font-weight":step===2&&cnt[n.id]>=4?600:400,stroke:"#fff","stroke-width":3,"paint-order":"stroke","stroke-linejoin":"round"},g);
    n.lines.forEach((ln,i)=>{mk("tspan",{x:0,dy:i?fs*1.15:0},tx).textContent=ln})}
   else{n.cy=0;g=mk("g",{class:"nn","data-id":n.id,tabindex:0,role:"button","aria-label":"Note by "+n.label},gNn);
    mk("rect",{x:-n.w/2,y:-n.h/2,width:n.w,height:n.h,rx:n.h/2,fill:"#fff",stroke:"#8f968a","stroke-width":1.2},g);
    const tx=mk("text",{x:0,"text-anchor":"middle","dominant-baseline":"central","font-size":ef,style:`font-size:${ef}px`,fill:"#111410","font-weight":500},g);tx.textContent=n.label}
   n.g=g;g.style.cursor="grab";
+  if(n.k==="t"){g.addEventListener("pointerenter",e=>{if(e.pointerType!=="mouse")return;const tt=document.getElementById("gtip");tt.innerHTML=tipText(n.id);tt.hidden=!tt.innerHTML});
+   g.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const tt=document.getElementById("gtip"),fr=fig.getBoundingClientRect();let x=e.clientX-fr.left+14,y=e.clientY-fr.top+16;if(x+270>fr.width)x=e.clientX-fr.left-274;tt.style.left=x+"px";tt.style.top=y+"px"});
+   g.addEventListener("pointerleave",()=>{document.getElementById("gtip").hidden=true})}
   let st=null,mv=false;
   g.addEventListener("pointerdown",e=>{st=[e.clientX,e.clientY];mv=false;if(e.pointerType==="mouse")g.setPointerCapture(e.pointerId)});
   g.addEventListener("pointermove",e=>{if(!st)return;if(!mv&&Math.hypot(e.clientX-st[0],e.clientY-st[1])<(e.pointerType==="mouse"?5:12))return;
@@ -833,7 +840,7 @@ function paint(){
  const hiT=new Set(),hiN=new Set();
  if(s&&s.kind==="t"){hiT.add(s.id);if(step===1)TLG.forEach(([a,b])=>{if(a===s.id)hiT.add(b);if(b===s.id)hiT.add(a)});N.forEach(n=>{if(n.links.includes(s.id))hiN.add(n.id)})}
  if(s&&s.kind==="n"){hiN.add(s.id);s.links.forEach(x=>hiT.add(x))}
- svg.querySelectorAll(".tn").forEach(g=>{const id=g.dataset.id;g.style.opacity=s?(hiT.has(id)?1:.15):(step===2&&!cnt[id]?.55:1);g.querySelector(".ring").setAttribute("opacity",id===sel?1:0)});
+ svg.querySelectorAll(".tn").forEach(g=>{const id=g.dataset.id;g.style.opacity=s?(hiT.has(id)?1:.15):(step===2&&!cnt[id]?.85:1);g.querySelector(".ring").setAttribute("opacity",id===sel?1:0)});
  svg.querySelectorAll(".nn").forEach(g=>{const id=g.dataset.id,on=hiN.has(id),me=id===sel;g.style.opacity=s?(on?1:.15):1;const r=g.querySelector("rect");r.setAttribute("stroke",me?"#2e3f12":"#8f968a");r.setAttribute("stroke-width",me?2.4:1.2);r.setAttribute("fill",me?"#eef2e4":"#fff")});
  svg.querySelectorAll(".lk").forEach(p=>{const a=p.dataset.a,b=p.dataset.b,on=!!s&&(s.kind==="t"?(a===sel||b===sel):a===sel);p.style.opacity=s?(on?1:.05):(step===1?.55:.45);p.setAttribute("stroke",on?"#2e3f12":"#9aa093");p.setAttribute("stroke-width",on?2:1.1)});
  document.querySelectorAll(".nk").forEach(e=>e.style.display=step===2?null:"none");
