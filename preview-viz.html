@@ -499,7 +499,21 @@ body.attop nav[aria-label="Sections"]:focus-within{transform:none;opacity:1}
 .hero3>.cta{bottom:clamp(44px,10vh,110px)!important}
 .hero3 .tl2 a{font-size:clamp(14px,1.1vw,17px)!important;letter-spacing:.16em!important}
 @media (orientation:portrait) and (max-width:1200px){html body .hero3>.cta{top:calc(100vh - 120px)!important;top:calc(100svh - 44px - max(56px,10svh))!important}}
-@media(min-width:701px){#passages .tl{flex:1 1 auto;height:auto!important;min-height:clamp(220px,30vh,300px);max-height:520px}#passages .tlcard{flex:none!important;align-items:start;min-height:clamp(170px,22vh,230px)!important}#passages .tlcard .por{align-self:start}}#passages .tlarcs path:not(.on):not(.lit):not(.pre){opacity:.08}
+@media(min-width:701px){#passages .tl{flex:1 1 auto;height:auto!important;min-height:clamp(220px,30vh,300px);max-height:520px}#passages .tlcard{flex:none!important;align-items:start;min-height:clamp(170px,22vh,230px)!important}#passages .tlcard .por{align-self:start}}
+@media(min-width:701px){
+#passages .tlcard{min-height:clamp(128px,17vh,190px)!important;padding:clamp(10px,1.6vh,18px) clamp(16px,2vw,26px)!important;grid-template-columns:clamp(96px,9vw,124px) minmax(0,1fr) auto!important;column-gap:clamp(16px,2vw,28px)!important}
+#passages .tlcard .yr{font-size:clamp(26px,2.4vw,34px)!important}
+#passages .tlcard .lane{font-size:13.5px!important}
+#passages .tlcard h3{font-size:clamp(17px,1.4vw,20px)!important}
+#passages .tlcard .role,#passages .tlcard .wk{font-size:13.5px!important;margin:0!important}
+#passages .tlcard blockquote{font-size:clamp(16px,1.25vw,18px)!important;margin:6px 0 6px!important;line-height:1.3!important}
+#passages .tlcard .why{font-size:clamp(16px,1.25vw,18px)!important;line-height:1.32!important;max-width:72ch!important}
+#passages .tlcard .por{width:clamp(92px,14vh,150px)!important}
+#passages .tlcard .role,#passages .tlcard .wk{display:inline}#passages .tlcard .wk::before{content:" · "}
+#passages .tlcard h3+.role{display:inline}#passages .tlcard blockquote,#passages .tlcard .why{display:block}
+#passages .tlnav button{min-height:36px!important;padding:0 14px!important}
+#passages .tlfoot{margin-top:8px!important}#passages .tlprog{margin-top:6px!important}#passages #tlcard{margin-top:10px!important}#passages.band{padding-bottom:clamp(6px,1vh,24px)!important}html body #passages .shead{margin-bottom:clamp(16px,3.4vh,30px)!important}
+}#passages .tlarcs path:not(.on):not(.lit):not(.pre){opacity:.08}
 </style>
 <style>
 /* typographic tightening */
@@ -610,9 +624,9 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 <div class="taxis" id="taxis"></div>
 <div id="tlev"></div>
 </div>
+
 <div class="tlfoot"><span class="tlkey"><svg width="30" height="8" aria-hidden="true"><path d="M0 4 H30" stroke="#d97757" stroke-dasharray="4 4" stroke-width="2.2"/></svg> An idea taken up by later work</span><span class="tlnav"><span class="tlcount" id="tlcount" aria-live="off"></span><button id="tlplay" class="play" aria-pressed="false">Play</button><button id="tlprev" aria-label="Previous">Previous</button><button id="tlnext" aria-label="Next">Next</button></span></div>
-<div class="tlprog" aria-hidden="true"><i id="tlbar"></i></div>
-<div class="tlcard" id="tlcard" aria-live="polite"></div>
+<div class="tlprog" aria-hidden="true"><i id="tlbar"></i></div><div class="tlcard" id="tlcard" aria-live="polite"></div>
 </div></section>
 
 <section class="band dark" id="map"><div class="wrap">
