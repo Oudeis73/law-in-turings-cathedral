@@ -499,7 +499,7 @@ body.attop nav[aria-label="Sections"]:focus-within{transform:none;opacity:1}
 .hero3>.cta{bottom:clamp(44px,10vh,110px)!important}
 .hero3 .tl2 a{font-size:clamp(14px,1.1vw,17px)!important;letter-spacing:.16em!important}
 @media (orientation:portrait) and (max-width:1200px){html body .hero3>.cta{top:calc(100vh - 120px)!important;top:calc(100svh - 44px - max(56px,10svh))!important}}
-@media(min-width:701px){#passages .tl{height:clamp(220px,32vh,460px)!important}}#passages .tlarcs path:not(.on):not(.lit):not(.pre){opacity:.08}
+@media(min-width:701px){#passages .tl{flex:1 1 auto;height:auto!important;min-height:clamp(220px,30vh,300px);max-height:520px}#passages .tlcard{flex:none!important;align-items:start;min-height:clamp(170px,22vh,230px)!important}#passages .tlcard .por{align-self:start}}#passages .tlarcs path:not(.on):not(.lit):not(.pre){opacity:.08}
 </style>
 <style>
 /* typographic tightening */
@@ -606,7 +606,7 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 <div class="shead"><h2>The ideas behind the course</h2><p class="lead">The reading key proposed in this course: one way, among others, of placing Legal Informatics, and of interpreting what information technology and computer science may mean for how law is made, applied, thought about and studied. Below, a timeline sets out the thinkers and lines of research chosen to build it. It follows a shift from <b>calculation</b>, which measures how often and how much, to <b>computation</b>, which models a process and lets us explore it.</p></div>
 <div class="tl" id="tl" aria-label="Timeline">
 <svg class="tlarcs" id="tlarcs" aria-hidden="true"></svg>
-<div class="tlane" style="--y:14%"><span>Reasoning and machines</span></div><div class="tlane" style="--y:41%"><span>Computation as a way of knowing</span></div><div class="tlane" style="--y:65%"><span>Law</span></div>
+<div class="tlane" style="--y:17%"><span>Reasoning and machines</span></div><div class="tlane" style="--y:47%"><span>Computation as a way of knowing</span></div><div class="tlane" style="--y:77%"><span>Law</span></div>
 <div class="taxis" id="taxis"></div>
 <div id="tlev"></div>
 </div>
@@ -875,16 +875,17 @@ const EV=[
  {id:"hum",y:2004,lane:1,who:"Paul Humphreys",role:"Philosopher of science",wk:"Extending Ourselves",q:"",why:"Humphreys argues that computation extends what science can observe. For law, it means seeing legal phenomena that traditional methods cannot reach.",up:1},
  {id:"win",y:2006,lane:0,up:1,who:"Jeannette Wing",role:"Computer scientist",wk:"Computational Thinking",q:"A fundamental skill for everyone, not just for computer scientists.",why:"Wing presents computational thinking as a skill for every discipline: abstraction, decomposition, modelling. For jurists, a way to think about legal problems, not only to automate them."},
  {id:"laz",y:2009,lane:1,who:"David Lazer and colleagues",role:"Social and computer scientists",wk:"Computational Social Science",q:"We live life in the network.",why:"Lazer and colleagues found computational social science on digital traces and simulation. Law, as a social phenomenon, is open to the same methods."},
- {id:"cle",y:2026,lane:2,goal:1,short:"Computational legal science",who:"Computational legal science",role:"The course's proposal, not a person",wk:"Developed in N. Lettieri, Law in Turing's Cathedral (2020), and in this course",q:"",why:"Where the reading key points. Building on Holmes and Loevinger, and on Humphreys' computational empiricism, Legal Informatics uses computation, not just calculation, to explore how law emerges, is applied and has effects: simulation, network analysis and complexity become ways of knowing law, not only tools for practising it."}];
+ {id:"cle",y:2026,lane:2,goal:1,side:"l",short:"Computational legal science",who:"Computational legal science",role:"The course's proposal, not a person",wk:"Developed in N. Lettieri, Law in Turing's Cathedral (2020), and in this course",q:"",why:"Where the reading key points. Building on Holmes and Loevinger, and on Humphreys' computational empiricism, Legal Informatics uses computation, not just calculation, to explore how law emerges, is applied and has effects: simulation, network analysis and complexity become ways of knowing law, not only tools for practising it."}];
 EV.sort((a,b)=>(a.goal?9999:a.y)-(b.goal?9999:b.y));
 const LINKS=[["lov","wea"],["wea","sch"],["sch","laz"],["wea","cle"],["sch","cle"],["hob","lei"],["lei","lov"],["lei","hol"],["hol","loe"],["lov","tur"],["tur","win"],["tur","hum"],["hum","laz"],["loe","cle"],["hum","cle"],["laz","cle"],["win","cle"]];
-const LANES=["Reasoning and machines","Computation as a way of knowing","Law"],LY=[.14,.41,.65];
+const LANES=["Reasoning and machines","Computation as a way of knowing","Law"],LY=[.17,.47,.77];
 const X=y=>y<=1920?.2+(y-1640)/(1910-1640)*.25:.52+(y-1940)/(2025-1940)*.42;
 const tl=document.getElementById("tl"),tev=document.getElementById("tlev"),arcs=document.getElementById("tlarcs");
 tev.innerHTML=EV.map((v,i)=>`<button class="ev${v.kind?" "+v.kind:""}${v.up?" up":""}${v.side==="r"?" right":v.side?" left":""}${v.goal?" goal":""}" data-i="${i}" data-id="${v.id}" aria-pressed="false" style="left:${X(v.y)*100}%;top:${LY[v.lane]*100}%"><span class="d"></span><span class="l${v.short?" w":""}"><b>${v.goal?"Today":v.y}</b>${esc(v.short||v.who.replace(" and colleagues"," et al."))}</span></button>`).join("");
 document.getElementById("taxis").innerHTML=[1650,1700,1750,1800,1850,1900,1950,1975,2000,2025].map(y=>`<i style="left:${X(y)*100}%">${y}</i>`).join("")+`<b style="left:${(X(1910)+X(1940))*50}%"></b>`;
 let cur=0;
-function drawArcs(){
+function setLY(){const sh=tl.clientHeight<300,L=sh?[.14,.41,.65]:[.17,.47,.77];const g=tev.querySelector('.ev[data-id="cle"]');if(g)g.classList.toggle("left",!sh);if(L[0]===LY[0])return;LY.splice(0,3,...L);tev.querySelectorAll(".ev").forEach(b=>b.style.top=LY[EV[+b.dataset.i].lane]*100+"%");tl.querySelectorAll(".tlane").forEach((l,i)=>l.style.setProperty("--y",LY[i]*100+"%"))}
+function drawArcs(){setLY();
  if(innerWidth<=700){arcs.innerHTML="";return}
  const W=tl.clientWidth,H=tl.clientHeight,pt=id=>{const v=EV.find(e=>e.id===id);return [X(v.y)*W,LY[v.lane]*H]};
  arcs.setAttribute("viewBox",`0 0 ${W} ${H}`);
