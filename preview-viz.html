@@ -610,7 +610,7 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 <div class="taxis" id="taxis"></div>
 <div id="tlev"></div>
 </div>
-<div class="tlfoot"><span class="tlkey"><svg width="30" height="8" aria-hidden="true"><path d="M0 4 H30" stroke="#d97757" stroke-dasharray="4 4" stroke-width="2.2"/></svg> A connection suggested by the course</span><span class="tlnav"><span class="tlcount" id="tlcount" aria-live="off"></span><button id="tlplay" class="play" aria-pressed="false">Play</button><button id="tlprev" aria-label="Previous">Previous</button><button id="tlnext" aria-label="Next">Next</button></span></div>
+<div class="tlfoot"><span class="tlkey"><svg width="30" height="8" aria-hidden="true"><path d="M0 4 H30" stroke="#d97757" stroke-dasharray="4 4" stroke-width="2.2"/></svg> An idea taken up by later work</span><span class="tlnav"><span class="tlcount" id="tlcount" aria-live="off"></span><button id="tlplay" class="play" aria-pressed="false">Play</button><button id="tlprev" aria-label="Previous">Previous</button><button id="tlnext" aria-label="Next">Next</button></span></div>
 <div class="tlprog" aria-hidden="true"><i id="tlbar"></i></div>
 <div class="tlcard" id="tlcard" aria-live="polite"></div>
 </div></section>
@@ -877,7 +877,7 @@ const EV=[
  {id:"laz",y:2009,lane:1,who:"David Lazer and colleagues",role:"Social and computer scientists",wk:"Computational Social Science",q:"We live life in the network.",why:"Lazer and colleagues found computational social science on digital traces and simulation. Law, as a social phenomenon, is open to the same methods."},
  {id:"cle",y:2026,lane:2,goal:1,short:"Computational legal science",who:"Computational legal science",role:"The course's proposal, not a person",wk:"Developed in N. Lettieri, Law in Turing's Cathedral (2020), and in this course",q:"",why:"Where the reading key points. Building on Holmes and Loevinger, and on Humphreys' computational empiricism, Legal Informatics uses computation, not just calculation, to explore how law emerges, is applied and has effects: simulation, network analysis and complexity become ways of knowing law, not only tools for practising it."}];
 EV.sort((a,b)=>(a.goal?9999:a.y)-(b.goal?9999:b.y));
-const LINKS=[["lov","wea"],["wea","sch"],["sch","laz"],["wea","cle"],["sch","cle"],["hob","lei"],["lei","lov"],["lei","hol"],["hol","loe"],["lov","tur"],["tur","win"],["lov","hum"],["hum","laz"],["loe","cle"],["hum","cle"],["laz","cle"]];
+const LINKS=[["lov","wea"],["wea","sch"],["sch","laz"],["wea","cle"],["sch","cle"],["hob","lei"],["lei","lov"],["lei","hol"],["hol","loe"],["lov","tur"],["tur","win"],["tur","hum"],["hum","laz"],["loe","cle"],["hum","cle"],["laz","cle"],["win","cle"]];
 const LANES=["Reasoning and machines","Computation as a way of knowing","Law"],LY=[.12,.45,.75];
 const X=y=>y<=1920?.2+(y-1640)/(1910-1640)*.25:.52+(y-1940)/(2025-1940)*.42;
 const tl=document.getElementById("tl"),tev=document.getElementById("tlev"),arcs=document.getElementById("tlarcs");
