@@ -499,7 +499,7 @@ body.attop nav[aria-label="Sections"]:focus-within{transform:none;opacity:1}
 .hero3>.cta{bottom:clamp(44px,10vh,110px)!important}
 .hero3 .tl2 a{font-size:clamp(14px,1.1vw,17px)!important;letter-spacing:.16em!important}
 @media (orientation:portrait) and (max-width:1200px){html body .hero3>.cta{top:calc(100vh - 120px)!important;top:calc(100svh - 44px - max(56px,10svh))!important}}
-@media(min-width:701px){#passages .tl{height:clamp(320px,46vh,520px)!important}}
+@media(min-width:701px){#passages .tl{height:clamp(220px,32vh,460px)!important}}#passages .tlarcs path:not(.on):not(.lit):not(.pre){opacity:.08}
 </style>
 <style>
 /* typographic tightening */
@@ -606,7 +606,7 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 <div class="shead"><h2>The ideas behind the course</h2><p class="lead">The reading key proposed in this course: one way, among others, of placing Legal Informatics, and of interpreting what information technology and computer science may mean for how law is made, applied, thought about and studied. Below, a timeline sets out the thinkers and lines of research chosen to build it. It follows a shift from <b>calculation</b>, which measures how often and how much, to <b>computation</b>, which models a process and lets us explore it.</p></div>
 <div class="tl" id="tl" aria-label="Timeline">
 <svg class="tlarcs" id="tlarcs" aria-hidden="true"></svg>
-<div class="tlane" style="--y:12%"><span>Reasoning and machines</span></div><div class="tlane" style="--y:45%"><span>Computation as a way of knowing</span></div><div class="tlane" style="--y:75%"><span>Law</span></div>
+<div class="tlane" style="--y:14%"><span>Reasoning and machines</span></div><div class="tlane" style="--y:41%"><span>Computation as a way of knowing</span></div><div class="tlane" style="--y:65%"><span>Law</span></div>
 <div class="taxis" id="taxis"></div>
 <div id="tlev"></div>
 </div>
@@ -878,7 +878,7 @@ const EV=[
  {id:"cle",y:2026,lane:2,goal:1,short:"Computational legal science",who:"Computational legal science",role:"The course's proposal, not a person",wk:"Developed in N. Lettieri, Law in Turing's Cathedral (2020), and in this course",q:"",why:"Where the reading key points. Building on Holmes and Loevinger, and on Humphreys' computational empiricism, Legal Informatics uses computation, not just calculation, to explore how law emerges, is applied and has effects: simulation, network analysis and complexity become ways of knowing law, not only tools for practising it."}];
 EV.sort((a,b)=>(a.goal?9999:a.y)-(b.goal?9999:b.y));
 const LINKS=[["lov","wea"],["wea","sch"],["sch","laz"],["wea","cle"],["sch","cle"],["hob","lei"],["lei","lov"],["lei","hol"],["hol","loe"],["lov","tur"],["tur","win"],["tur","hum"],["hum","laz"],["loe","cle"],["hum","cle"],["laz","cle"],["win","cle"]];
-const LANES=["Reasoning and machines","Computation as a way of knowing","Law"],LY=[.12,.45,.75];
+const LANES=["Reasoning and machines","Computation as a way of knowing","Law"],LY=[.14,.41,.65];
 const X=y=>y<=1920?.2+(y-1640)/(1910-1640)*.25:.52+(y-1940)/(2025-1940)*.42;
 const tl=document.getElementById("tl"),tev=document.getElementById("tlev"),arcs=document.getElementById("tlarcs");
 tev.innerHTML=EV.map((v,i)=>`<button class="ev${v.kind?" "+v.kind:""}${v.up?" up":""}${v.side==="r"?" right":v.side?" left":""}${v.goal?" goal":""}" data-i="${i}" data-id="${v.id}" aria-pressed="false" style="left:${X(v.y)*100}%;top:${LY[v.lane]*100}%"><span class="d"></span><span class="l${v.short?" w":""}"><b>${v.goal?"Today":v.y}</b>${esc(v.short||v.who.replace(" and colleagues"," et al."))}</span></button>`).join("");
