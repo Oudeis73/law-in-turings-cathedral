@@ -495,6 +495,10 @@ body.attop nav[aria-label="Sections"]:focus-within{transform:none;opacity:1}
 .hero3 .tl2 a::after{content:" ↓";font-weight:300;color:#7a8f4e}
 .hero3 .tl2 a:hover,.hero3 .tl2 a:focus-visible{color:#435c1b;border-color:#435c1b}
 .gkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px}.gkey span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.gkey i{width:11px;height:11px;border-radius:50%;display:inline-block}
+
+.hero3>.cta{bottom:clamp(44px,10vh,110px)!important}
+.hero3 .tl2 a{font-size:clamp(14px,1.1vw,17px)!important;letter-spacing:.16em!important}
+@media (orientation:portrait) and (max-width:1200px){html body .hero3>.cta{top:calc(100vh - 120px)!important;top:calc(100svh - 44px - max(56px,10svh))!important}}
 </style>
 <style>
 /* typographic tightening */
@@ -572,7 +576,7 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 <body>
 <nav aria-label="Sections"><div class="wrap">
 <div class="brand"><b><span>Law</span> in Turing's Cathedral</b><span class="tag2">Legal Informatics, Luiss Guido Carli, <span class="nw">2026–27</span></span></div>
-<ul><li><a href="#intent">About this site</a></li><li><a href="#passages">Reading key</a></li><li><a href="#map">Course map</a></li><li><a href="#network">Themes and notes</a></li><li><a href="#notes">The notes</a></li></ul>
+<ul><li><a href="#intent">About this site</a></li><li><a href="#passages">Genealogy</a></li><li><a href="#map">Course map</a></li><li><a href="#network">Themes and notes</a></li><li><a href="#notes">The notes</a></li></ul>
 </div></nav>
 
 <header class="hero hero3"><div class="stage">
@@ -580,7 +584,7 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 <h1 id="title"><img class="ttl" src="img/title-c2.webp" width="1994" height="720" alt="Law in Turing's Cathedral"></h1>
 <p class="sub2"><img src="img/subtitle2.webp" width="1517" height="79" alt="Ideas and materials from a Legal Informatics course"></p>
 </div>
-<div class="cta tl2"><a href="#intent">About this site</a><a href="#notes">Read the notes</a></div>
+<div class="cta tl2"><a href="#intent">Explore</a></div>
 <div class="turing" hidden><div class="base"></div><div class="s1"></div><div class="s2"></div></div>
 </header>
 
@@ -591,14 +595,14 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 <p>This site is the outcome of the <b>Legal Informatics</b> course taught at Luiss Guido Carli, Rome, in the <span class="nw">2026–27</span> academic year. It is an attempt to take stock of the work done together: to present the perspective that shaped the course, and to give an account of how the students responded to the ideas it put forward. What emerges is a record of the path we followed and, we hope, a starting point for further reflection.</p>
 <p>The course tried to hold different perspectives together. On one side, the more established contents of Legal Informatics: the application of information science and technology to law, from legislative drafting to legal information retrieval and the uses of artificial intelligence in legal practice. On the other, the use of computation and computer science to open new perspectives for <b>legal science</b> and for the study of law as a phenomenon: how it emerges, how it is applied, what effects it has.</p>
 <p>The title comes from an image of Alan Turing's. Writing in 1950 about thinking machines, he described their builders as <i>providing mansions for the souls that He creates</i>: computers as places in which minds might dwell and grow. George Dyson drew on that image for <i>Turing's Cathedral</i>, his history of the first computers. Throughout the course we asked how law has evolved, and may evolve, within the cathedral that computers build and materialise.</p>
-<p>The site will change over time, as new notes and ideas are added.</p>
+
 </div>
 </div>
 <div class="stats" id="stats"></div>
 </div></section>
 
 <section class="band" id="passages"><div class="wrap">
-<div class="shead"><h2>Legal Informatics: a reading key</h2><p class="lead">This course brought different ideas together to propose a reading key for Legal Informatics, and ultimately to interpret what information technology and computer science may mean for how law is made, applied, thought about and studied. Below, a map sets out over time some of the thinkers and lines of research chosen in the course to build this interpretation. It follows a shift from <b>calculation</b>, which measures how often and how much, to <b>computation</b>, which models a process and lets us explore it.</p></div>
+<div class="shead"><h2>A cultural genealogy of Legal Informatics</h2><p class="lead">This course brought different ideas together to propose a reading key for Legal Informatics, and ultimately to interpret what information technology and computer science may mean for how law is made, applied, thought about and studied. Below, a timeline sets out over time some of the thinkers and lines of research chosen in the course to build this interpretation. It follows a shift from <b>calculation</b>, which measures how often and how much, to <b>computation</b>, which models a process and lets us explore it.</p></div>
 <div class="tl" id="tl" aria-label="Timeline">
 <svg class="tlarcs" id="tlarcs" aria-hidden="true"></svg>
 <div class="tlane" style="--y:14%"><span>Thinking as computation</span></div><div class="tlane" style="--y:41%"><span>Science, society and complexity</span></div><div class="tlane" style="--y:65%"><span>Law and computation</span></div>
@@ -661,7 +665,7 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 <p><b>Nicola Lettieri</b><br>Luiss Guido Carli, Roma<br>Università del Sannio, Benevento<br>EDGE Research Lab, Department of Computer Science, University of Salerno<br><span class="mail">nlettieri@luiss.it</span></p>
 </div>
 </div>
-<div class="wrap fsmall"><p><b class="disc">Disclaimer</b> This is an experimental, unofficial page, not a website of Luiss Guido Carli. The notes are the work of their authors and are published as submitted. Portraits are adapted from the course slides and public sources. The reading key and the map of themes are interpretive reconstructions proposed for teaching purposes, not a history of the field.</p></div>
+<div class="wrap fsmall"><p><b class="disc">Disclaimer</b> This is an experimental, unofficial page, not a website of Luiss Guido Carli. The notes are the work of their authors and are published as submitted. Portraits are adapted from the course slides and public sources. The genealogy and the map of themes are interpretive reconstructions proposed for teaching purposes, not a history of the field.</p></div>
 </footer>
 
 <script src="js/d3-force.min.js"></script>
@@ -941,7 +945,7 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: redu
 const setNav=()=>document.documentElement.style.setProperty("--navh",document.querySelector("nav").offsetHeight+"px");
 setNav();addEventListener("resize",setNav);
 /* dot navigation */
-const DOTS=[["top","Opening"],["intent","About this site"],["passages","The reading key"],["map","The course map"],["network","Themes and notes"],["notes","The notes"]];
+const DOTS=[["top","Opening"],["intent","About this site"],["passages","The genealogy"],["map","The course map"],["network","Themes and notes"],["notes","The notes"]];
 const dotsEl=document.getElementById("dots");
 const secEl=id=>id==="top"?document.querySelector(".hero"):document.getElementById(id);
 document.querySelector(".hero").id="top";
