@@ -520,6 +520,14 @@ body.attop nav[aria-label="Sections"]:focus-within{transform:none;opacity:1}
 .tlcard blockquote cite{display:block;font-style:normal;font-size:13.5px;color:var(--soft);margin-top:2px}
 .tlcard blockquote cite::before{content:"— "}
 .tlcard .src{font-size:13.5px;color:var(--soft);margin:4px 0 0}
+
+html body #passages #tlcard{grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;column-gap:clamp(16px,2vw,28px)!important}
+html body #passages #tlcard.noimg{grid-template-columns:minmax(0,1fr)!important}
+html body #passages #tlcard .por{grid-column:1!important;grid-row:1!important;align-self:center!important}
+html body #passages #tlcard .tx{grid-column:2;grid-row:1;min-width:0}
+html body #passages #tlcard.noimg .tx{grid-column:1}
+html body #passages #tlcard .why{max-width:84ch!important}
+@media(max-width:700px){html body #passages #tlcard{align-items:start!important}html body #passages #tlcard .por{width:84px!important;align-self:start!important}}
 </style>
 <style>
 /* typographic tightening */
@@ -597,7 +605,7 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 <body>
 <nav aria-label="Sections"><div class="wrap">
 <div class="brand"><b><span>Law</span> in Turing's Cathedral</b><span class="tag2">Legal Informatics, Luiss Guido Carli, <span class="nw">2026–27</span></span></div>
-<ul><li><a href="#intent">About this site</a></li><li><a href="#passages">Ideas</a></li><li><a href="#map">Course map</a></li><li><a href="#network">Themes and notes</a></li><li><a href="#notes">The notes</a></li></ul>
+<ul><li><a href="#intent">About this site</a></li><li><a href="#passages">Framework</a></li><li><a href="#map">Course map</a></li><li><a href="#network">Themes and notes</a></li><li><a href="#notes">The notes</a></li></ul>
 </div></nav>
 
 <header class="hero hero3"><div class="stage">
@@ -623,7 +631,7 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 </div></section>
 
 <section class="band" id="passages"><div class="wrap">
-<div class="shead"><h2>The ideas behind the course</h2><p class="lead">The reading key proposed in this course: one way, among others, of placing Legal Informatics, and of interpreting what information technology and computer science may mean for how law is made, applied, thought about and studied. Below, a timeline sets out the thinkers and lines of research chosen to build it. It follows a shift from <b>calculation</b>, which measures how often and how much, to <b>computation</b>, which models a process and lets us explore it.</p></div>
+<div class="shead"><h2>The theoretical framework of the course</h2><p class="lead">The framework proposed in this course: one way, among others, of placing Legal Informatics, and of interpreting what information technology and computer science may mean for how law is made, applied, thought about and studied. Below, the thinkers and lines of research chosen to build it. It follows a shift from <b>calculation</b>, which measures how often and how much, to <b>computation</b>, which models a process and lets us explore it.</p></div>
 <div class="tl" id="tl" aria-label="Timeline">
 <svg class="tlarcs" id="tlarcs" aria-hidden="true"></svg>
 <div class="tlane" style="--y:17%"><span>Reasoning and machines</span></div><div class="tlane" style="--y:47%"><span>Computation as a way of knowing</span></div><div class="tlane" style="--y:77%"><span>Law</span></div>
@@ -686,7 +694,7 @@ footer .fsmall p{max-width:none!important;line-height:1.22!important}
 <p><b>Nicola Lettieri</b><br>Luiss Guido Carli, Roma<br>Università del Sannio, Benevento<br>EDGE Research Lab, Department of Computer Science, University of Salerno<br><span class="mail">nlettieri@luiss.it</span></p>
 </div>
 </div>
-<div class="wrap fsmall"><p><b class="disc">Disclaimer</b> This is an experimental, unofficial page, not a website of Luiss Guido Carli. The notes are the work of their authors and are published as submitted. Portraits are adapted from the course slides and public sources. The reading key and the map of themes are interpretive reconstructions proposed for teaching purposes, not a history of the field.</p></div>
+<div class="wrap fsmall"><p><b class="disc">Disclaimer</b> This is an experimental, unofficial page, not a website of Luiss Guido Carli. The notes are the work of their authors and are published as submitted. Portraits are adapted from the course slides and public sources. The framework and the map of themes are interpretive reconstructions proposed for teaching purposes, not a history of the field.</p></div>
 </footer>
 
 <script src="js/d3-force.min.js"></script>
@@ -889,13 +897,13 @@ const EV=[
  {id:"lov",idea:"Machines that compute more than numbers",y:1842,lane:0,who:"Ada Lovelace",role:"Mathematician",wk:"Sketch of the Analytical Engine",q:"An analytical (computing) engine might also express 'the great facts of the natural world'.",why:"Lovelace sees that a computing machine could work on more than numbers and serve knowledge itself: the step from calculation to computation as a way of knowing."},
  {id:"wea",idea:"Complex problems call for computation",y:1948,lane:1,up:1,who:"Warren Weaver",role:"Mathematician",wk:"Science and Complexity",q:"Problems of organized complexity.",why:"Weaver names the problems of organised complexity and argues that they call for computers and interdisciplinary teams. Social systems, law among them, are problems of this kind."},
  {id:"sch",idea:"Computing how individual choices become collective patterns",y:1971,lane:1,who:"Thomas Schelling",role:"Economist",wk:"Dynamic Models of Segregation",q:"",why:"Schelling shows that simple individual choices can produce collective patterns no one intended. Simulation becomes a way to study how legal behaviour and norms emerge."},
- {id:"hol",idea:"Law studied through statistics and calculation",y:1897,lane:2,who:"Oliver Wendell Holmes",role:"Jurist, US Supreme Court justice",wk:"The Path of the Law",q:"For the rational study of the law the black-letter man may be the man of the present, but the man of the future is the man of statistics.",why:"Holmes asks jurists to study law through numbers and evidence, not doctrine alone: the empirical ambition this reading key places at the heart of Legal Informatics."},
+ {id:"hol",idea:"Law studied through statistics and calculation",y:1897,lane:2,who:"Oliver Wendell Holmes",role:"Jurist, US Supreme Court justice",wk:"The Path of the Law",q:"For the rational study of the law the black-letter man may be the man of the present, but the man of the future is the man of statistics.",why:"Holmes asks jurists to study law through numbers and evidence, not doctrine alone: the empirical ambition this framework places at the heart of Legal Informatics."},
  {id:"loe",idea:"Jurimetrics: measuring and calculating law",y:1949,lane:2,who:"Lee Loevinger",role:"Lawyer",wk:"Jurimetrics: The Next Step Forward",q:"The next step forward … must be from jurisprudence (which is mere speculation about law) to Jurimetrics which is the scientific investigation of legal problems.",why:"With Jurimetrics, Legal Informatics is born with a cognitive ambition, the scientific study of law, that this course takes up again."},
   {id:"tur",idea:"Computation as a place where minds can dwell",y:1950,lane:0,who:"Alan Turing",role:"Mathematician",wk:"as told by George Dyson in Turing's Cathedral",q:"Mansions for the souls that He creates.",why:"Turing's image of computers as places where minds may dwell gives the course its title: computation as an environment in which law, too, develops.",up:1},
  {id:"hum",idea:"Computation extends what science can see",y:2004,lane:1,who:"Paul Humphreys",role:"Philosopher of science",wk:"Extending Ourselves",q:"",why:"Humphreys argues that computation extends what science can observe. For law, it means seeing legal phenomena that traditional methods cannot reach.",up:1},
  {id:"win",idea:"Computational thinking for every discipline",y:2006,lane:0,up:1,who:"Jeannette Wing",role:"Computer scientist",wk:"Computational Thinking",q:"A fundamental skill for everyone, not just for computer scientists.",why:"Wing presents computational thinking as a skill for every discipline: abstraction, decomposition, modelling. For jurists, a way to think about legal problems, not only to automate them."},
  {id:"laz",idea:"Computing society from its digital traces",y:2009,lane:1,who:"David Lazer and colleagues",role:"Social and computer scientists",wk:"Computational Social Science",q:"We live life in the network.",why:"Lazer and colleagues found computational social science on digital traces and simulation. Law, as a social phenomenon, is open to the same methods."},
- {id:"cle",idea:"Computation to explore how law emerges and works",y:2026,lane:2,goal:1,side:"l",short:"Computational legal science",who:"Computational legal science",role:"The course's proposal, not a person",wk:"Developed in N. Lettieri, Law in Turing's Cathedral (2020), and in this course",q:"",why:"Where the reading key points. Building on Holmes and Loevinger, and on Humphreys' computational empiricism, Legal Informatics uses computation, not just calculation, to explore how law emerges, is applied and has effects: simulation, network analysis and complexity become ways of knowing law, not only tools for practising it."}];
+ {id:"cle",idea:"Computation to explore how law emerges and works",y:2026,lane:2,goal:1,side:"l",short:"Computational legal science",who:"Computational legal science",role:"The course's proposal, not a person",wk:"Developed in N. Lettieri, Law in Turing's Cathedral (2020), and in this course",q:"",why:"Where the framework points. Building on Holmes and Loevinger, and on Humphreys' computational empiricism, Legal Informatics uses computation, not just calculation, to explore how law emerges, is applied and has effects: simulation, network analysis and complexity become ways of knowing law, not only tools for practising it."}];
 EV.sort((a,b)=>(a.goal?9999:a.y)-(b.goal?9999:b.y));
 const LINKS=[["lov","wea"],["wea","sch"],["sch","laz"],["wea","cle"],["sch","cle"],["hob","lei"],["lei","lov"],["lei","hol"],["hol","loe"],["lov","tur"],["tur","win"],["tur","hum"],["hum","laz"],["loe","cle"],["hum","cle"],["laz","cle"],["win","cle"]];
 const LANES=["Reasoning and machines","Computation as a way of knowing","Law"],LY=[.17,.47,.77];
@@ -923,7 +931,8 @@ function showEv(i){
  const rel=LINKS.filter(l=>l.includes(v.id)).map(l=>EV.find(e=>e.id===(l[0]===v.id?l[1]:l[0]))).sort((a,b)=>a.y-b.y);
  document.getElementById("tlcount").textContent=(cur+1)+" / "+EV.length;
  document.getElementById("tlcard").classList.toggle("goal",!!v.goal);document.getElementById("tlcard").classList.toggle("ctx",!!v.kind);
- document.getElementById("tlcard").innerHTML=`<div><div class="yr">${v.goal?"Today":v.y}</div><div class="lane">${v.tag||LANES[v.lane]}</div></div><div><h3>${esc(v.who)}</h3><p class="idea">${esc(v.idea)}</p>${v.q?`<blockquote>${esc(v.q)}<cite>${esc(v.wk)}</cite></blockquote>`:""}<p class="why">${esc(v.why)}</p>${v.q?"":`<p class="src">${esc(v.wk)}</p>`}</div>${POR[v.id]?`<img class="por${PHOTO.has(v.id)?" ph":""}" src="${POR[v.id]}" alt="${esc(v.who)}, ${PHOTO.has(v.id)?"":"dithered "}portrait" width="280" height="280">`:""}`;
+ document.getElementById("tlcard").classList.toggle("noimg",!POR[v.id]);
+ document.getElementById("tlcard").innerHTML=`${POR[v.id]?`<img class="por${PHOTO.has(v.id)?" ph":""}" src="${POR[v.id]}" alt="${esc(v.who)}, ${PHOTO.has(v.id)?"":"dithered "}portrait" width="280" height="280">`:""}<div class="tx"><h3>${esc(v.who)}</h3><p class="idea">${esc(v.idea)}</p>${v.q?`<blockquote>${esc(v.q)}<cite>${esc(v.wk)}</cite></blockquote>`:""}<p class="why">${esc(v.why)}</p>${v.q?"":`<p class="src">${esc(v.wk)}</p>`}</div>`;
  mark();
 }
 tev.addEventListener("click",e=>{const b=e.target.closest(".ev");if(b){stopPlay();showEv(+b.dataset.i)}});
@@ -962,12 +971,12 @@ if(window.gsap&&window.ScrollTrigger&&!matchMedia("(prefers-reduced-motion: redu
  const nm=x=>`${x.p.s.toLowerCase()} (${x.p.id})`;
  document.getElementById("finding").innerHTML=`<b>What emerges so far:</b> the ${N.length} notes gather around ${top.map(nm).join(" and ")}`+`, while ${nm(low[0])} is the least explored.`;}
 /* course in figures */
-{const fc=document.getElementById("fcount");if(fc)fc.textContent=N.length+" notes so far"}document.getElementById("stats").innerHTML=[[PARTS.length,"parts, laid out as a cathedral"],[T.length,"themes, from computation to research cases"],[EV.filter(e=>!e.goal).length,"thinkers in the reading key"],[N.length,"notes written by students"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
+{const fc=document.getElementById("fcount");if(fc)fc.textContent=N.length+" notes so far"}document.getElementById("stats").innerHTML=[[PARTS.length,"parts, laid out as a cathedral"],[T.length,"themes, from computation to research cases"],[EV.filter(e=>!e.goal).length,"thinkers in the framework"],[N.length,"notes written by students"]].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join("");
 /* nav height drives section sizing */
 const setNav=()=>document.documentElement.style.setProperty("--navh",document.querySelector("nav").offsetHeight+"px");
 setNav();addEventListener("resize",setNav);
 /* dot navigation */
-const DOTS=[["top","Opening"],["intent","About this site"],["passages","The ideas behind the course"],["map","The course map"],["network","Themes and notes"],["notes","The notes"]];
+const DOTS=[["top","Opening"],["intent","About this site"],["passages","The framework"],["map","The course map"],["network","Themes and notes"],["notes","The notes"]];
 const dotsEl=document.getElementById("dots");
 const secEl=id=>id==="top"?document.querySelector(".hero"):document.getElementById(id);
 document.querySelector(".hero").id="top";
