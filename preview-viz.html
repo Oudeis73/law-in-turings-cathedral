@@ -115,7 +115,7 @@ li{line-height:1.18}
 #net .tn,#net .nn{cursor:pointer;transition:opacity .25s}
 #net .tn.on text{font-weight:700}
 #net .tn:focus,#net .nn:focus,#net .tn:focus-visible,#net .nn:focus-visible{outline:none}
-#net .tn:focus-visible circle,#net .nn:focus-visible circle{stroke:#000;stroke-width:3}
+#net .tn:focus-visible path,#net .nn:focus-visible circle,#net .nn:focus-visible rect{stroke:#000;stroke-width:3}
 #net .rl{fill:none;stroke:#6f8f5e;stroke-width:1.6;transition:opacity .25s;opacity:0}
 #net .nl{fill:none;stroke:#000;transition:opacity .25s}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
@@ -775,15 +775,17 @@ const ncol=id=>NCOL[N.findIndex(n=>n.id===id)%NCOL.length],ngrey=id=>NGREY[N.fin
 const rel={};TL.forEach(([a,b])=>{(rel[a]??=new Set).add(b);(rel[b]??=new Set).add(a)});
 const used=new Set(N.flatMap(n=>n.links));
 
-document.getElementById("key").innerHTML=`<span class="gkey"><span><i style="background:#8a6aa8"></i>Ideas and perspectives</span><span><i style="background:#557d34"></i>Methods</span><span><i style="background:#4f72a0"></i>Systems and applications</span><span><i style="background:#c0703f"></i>Research projects</span><span class="nk"><i style="background:#fff;border:1.2px solid #8f968a;border-radius:6px;width:18px"></i>Student note</span><span class="nk"><svg width="58" height="22" viewBox="0 0 58 22" aria-hidden="true"><circle cx="6" cy="11" r="4" fill="#9aa093"/><circle cx="20" cy="11" r="6.5" fill="#9aa093"/><circle cx="43" cy="11" r="10.5" fill="#9aa093"/></svg>1, 3, 6 notes take it up</span></span>`;
+const shp=(k,r)=>{if(k==="m"){const a=r*2.694,h=a*.866;return {d:`M0,${-2*h/3}L${a/2},${h/3}L${-a/2},${h/3}Z`,ext:2*h/3}}if(k==="s"){const q=r*.886;return {d:`M${-q},${-q}H${q}V${q}H${-q}Z`,ext:q*1.414}}if(k==="p"){const d=r*1.2533;return {d:`M0,${-d}L${d},0L0,${d}L${-d},0Z`,ext:d}}return {d:`M${-r},0a${r},${r} 0 1,0 ${2*r},0a${r},${r} 0 1,0 ${-2*r},0Z`,ext:r}};
+const kIcon=(k,c,o)=>`<svg width="14" height="14" viewBox="-7 -7 14 14" aria-hidden="true"><path d="${shp(k,4.6).d}" fill="${o?"#fff":c}" stroke="${c}" stroke-width="${o?1.2:0}"/></svg>`;
+document.getElementById("key").innerHTML=`<span class="gkey"><span>${kIcon("i","#8a6aa8")}Ideas and perspectives</span><span>${kIcon("m","#557d34")}Methods</span><span>${kIcon("s","#4f72a0")}Systems and applications</span><span>${kIcon("p","#c0703f")}Research projects</span><span class="nk"><i style="background:#fff;border:1.2px solid #8f968a;border-radius:6px;width:18px"></i>Student note</span><span class="nk"><svg width="58" height="22" viewBox="0 0 58 22" aria-hidden="true"><circle cx="6" cy="11" r="4" fill="#9aa093"/><circle cx="20" cy="11" r="6.5" fill="#9aa093"/><circle cx="43" cy="11" r="10.5" fill="#9aa093"/></svg>1, 3, 6 notes take it up</span></span>`;
 document.getElementById("cards").innerHTML=N.map(n=>`<div class="card" data-id="${n.id}" tabindex="0" role="button"><span class="by"><i class="dot" style="background:${ncol(n.id)}"></i>${esc(n.author)}</span><span class="t">${esc(n.short||n.title)}</span>${n.q?`<span class="q">${esc(n.q)}</span>`:`<span class="sum">${esc(n.sum)}</span>`}<button class="read" data-read="${n.id}">Read the note${n.slides?" · slides":""}</button></div>`).join("");
 
 const panel=document.getElementById("panel");
 let step=1,sel=null;
 function overview(){
  panel.innerHTML=step===1
- ?`<p class="k">View 1 of 2: the course themes</p><h3>${T.length} themes in six parts</h3><p>Colours tell ideas, methods, systems and research projects apart. Lines join what the course connects.</p><p>Select a theme to see its connections. Drag a dot to move the network.</p>`
- :`<p class="k">View 2 of 2: themes and notes</p><h3>${N.length} notes on the course themes</h3><p>Each label is a student note; its lines lead to the themes it discusses. The bigger the dot, the more notes chose that theme; empty circles are themes no note takes up. Notes that share themes are drawn close together.</p><p class="k" style="margin-top:6px">Not taken up by any note (${T.filter(t=>!used.has(t.id)).length} of ${T.length})</p><p class="offl">${T.filter(t=>!used.has(t.id)).map(t=>esc(t.label)).join(" · ")}</p><p>Select a note or a theme for details.</p>`;
+ ?`<p class="k">View 1 of 2: the course themes</p><h3>${T.length} themes in six parts</h3><p>Colour and shape tell ideas, methods, systems and research projects apart. A line means that one theme builds on another or puts it to work.</p><p>Select a theme to see its connections. Drag a shape to move the network.</p>`
+ :`<p class="k">View 2 of 2: themes and notes</p><h3>${N.length} notes on the course themes</h3><p>Each label is a student note; its lines lead to the themes it discusses. The bigger the shape, the more notes chose that theme; empty shapes are themes no note takes up. Notes that share themes are drawn close together.</p><p class="k" style="margin-top:6px">Not taken up by any note (${T.filter(t=>!used.has(t.id)).length} of ${T.length})</p><p class="offl">${T.filter(t=>!used.has(t.id)).map(t=>esc(t.label)).join(" · ")}</p><p>Select a note or a theme for details.</p>`;
 }
 function showNote(n){
  const others=N.filter(o=>o!==n).map(o=>[o,o.links.filter(x=>n.links.includes(x)).length]).filter(x=>x[1]);
@@ -815,8 +817,8 @@ function draw(force){
  const side=innerWidth>=1000,H=wide?Math.round(side?Math.max(540,Math.min(W*.64,660)):Math.max(520,W*.72)):Math.round(W*(step===2?1.95:1.75));
  fig.style.height=H+"px";svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
  document.getElementById("gnote").innerHTML=step===1
-  ?"<b>What the graph shows.</b> The themes of the programme, coloured by their nature: ideas and perspectives, methods, systems and applications, research projects. Lines join what the course connects. All dots have the same size: this view shows only how the course holds its themes together."
-  :"<b>What the graph shows.</b> The eight notes, linked to the ideas, methods, systems and research projects they discuss. Here dot size has one meaning: how many notes take up that theme. The layout draws notes that share themes close together. Empty circles mark themes that no note takes up: what the course offers and the notes have left aside, so far.";
+  ?"<b>What the graph shows.</b> The themes of the programme. Colour and shape mark their nature: ideas and perspectives (circles), methods (triangles), systems and applications (squares), research projects (diamonds). <b>A line joins two themes</b> when the course presents one as building on the other or putting it to work: an idea that grounds a method, a method used in a system or in a research project. All shapes have the same size: this view shows only how the course holds its themes together."
+  :"<b>What the graph shows.</b> The eight notes. <b>A line joins a note to each theme it discusses</b>: ideas, methods, systems and research projects. Here shape size has one meaning: how many notes take up that theme. The layout draws notes that share themes close together. Empty, dashed shapes mark themes that no note takes up: what the course offers and the notes have left aside, so far.";
  const fs=wide?13:11,ef=wide?13:11.5,tw=t=>t.length*fs*.55;
  const cnt={};N.forEach(n=>n.links.forEach(l=>cnt[l]=(cnt[l]||0)+1));
  const tr=t=>step===1?(wide?6:5):cnt[t.id]?(wide?4.5+(cnt[t.id]-1)*3.4:3.8+(cnt[t.id]-1)*2.7):(wide?5:4.2);
@@ -844,8 +846,9 @@ function draw(force){
  nodes.forEach(n=>{let g;
   if(n.k==="t"){const t=byId[n.id],c=ccol(n.id),off=step===2&&!cnt[n.id];n.cy=-n.h/2+n.r+2;
    g=mk("g",{class:"tn","data-id":n.id,tabindex:0,role:"button","aria-label":t.label},gT);
-   mk("circle",{class:"ring",cy:n.cy,r:n.r+5,fill:"none",stroke:"#2e3f12","stroke-width":1.8,opacity:0},g);
-   mk("circle",{cy:n.cy,r:n.r,fill:off?"#fff":c,stroke:off?c:"#fff","stroke-width":off?1.6:1.5,"stroke-dasharray":off?"2.5 2":"none"},g);
+   const sh=shp(CAT[n.id]||"p",n.r);
+   mk("circle",{class:"ring",cy:n.cy,r:sh.ext+4,fill:"none",stroke:"#2e3f12","stroke-width":1.8,opacity:0},g);
+   mk("path",{d:sh.d,transform:`translate(0,${n.cy})`,fill:off?"#fff":c,stroke:off?c:"#fff","stroke-width":off?1.6:1.5,"stroke-dasharray":off?"2.5 2":"none","stroke-linejoin":"round"},g);
    const tx=mk("text",{y:n.cy+n.r+fs*.85+2,"text-anchor":"middle","font-size":fs,style:`font-size:${fs}px`,fill:off?"#8f968a":"#111410","font-weight":step===2&&cnt[n.id]>=4?600:400,stroke:"#fff","stroke-width":3,"paint-order":"stroke","stroke-linejoin":"round"},g);
    n.lines.forEach((ln,i)=>{mk("tspan",{x:0,dy:i?fs*1.15:0},tx).textContent=ln})}
   else{n.cy=0;g=mk("g",{class:"nn","data-id":n.id,tabindex:0,role:"button","aria-label":"Note by "+n.label},gNn);
