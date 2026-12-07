@@ -530,6 +530,11 @@ html body #passages #tlcard .why{max-width:84ch!important}
 @media(max-width:700px){html body #passages #tlcard{align-items:start!important}html body #passages #tlcard .por{width:84px!important;align-self:start!important}}
 #passages .lead .l2{display:block;margin-top:.5em}
 html body #passages .shead .lead{max-width:none!important;text-wrap:pretty!important}
+@media(min-width:701px){html body #tlev .ev .l{font-size:clamp(12.5px,1.05vw,14.5px)!important}}
+@media(min-width:701px){html body #tlev .ev .l .yy{display:none!important}}
+#tlev .ev .l .sn{display:none}
+@media(min-width:701px) and (max-width:999px){html body #tlev .ev .l{font-size:12px!important}#tlev .ev:not(.goal) .l .fn{display:none}#tlev .ev .l .sn{display:inline}#taxis i:nth-child(2),#taxis i:nth-child(4),#taxis i:nth-child(5){display:none}}
+html body #tlev .ev[aria-pressed=true] .l{color:var(--moss);font-weight:700}
 </style>
 <style>
 /* typographic tightening */
@@ -574,11 +579,7 @@ footer .fsmall{margin-top:clamp(24px,4vh,36px)!important}
 footer .fsmall p{max-width:none!important;line-height:1.22!important}
 @media(max-width:700px){footer .fgrid{grid-template-columns:minmax(0,1fr)!important}}
 @media(min-width:701px) and (max-width:1199px){
- .ev[data-id="hol"]{flex-direction:row-reverse!important;align-items:center!important;transform:translate(calc(-100% + 11px),-50%)!important;gap:8px!important}
- .ev[data-id="hol"] .l{text-align:right!important}
  .ev[data-id="cle"] .l{position:relative;left:-36px;text-align:right}
- .ev[data-id="loe"]{flex-direction:row!important;align-items:center!important;transform:translate(-11px,-50%)!important;gap:8px!important}
- .ev[data-id="loe"] .l{text-align:left!important}
  .tlane span{font-size:12.5px!important;max-width:15%!important}
 }
 @media(max-width:1100px){
@@ -911,9 +912,9 @@ const EV=[
 EV.sort((a,b)=>(a.goal?9999:a.y)-(b.goal?9999:b.y));
 const LINKS=[["lov","wea"],["wea","sch"],["sch","laz"],["wea","cle"],["sch","cle"],["hob","lei"],["lei","lov"],["lei","hol"],["hol","loe"],["lov","tur"],["tur","win"],["tur","hum"],["hum","laz"],["loe","cle"],["hum","cle"],["laz","cle"],["win","cle"],["loe","fro"],["loe","los"],["fro","cle"],["los","cle"]];
 const LANES=["Reasoning and machines","Computation as a way of knowing","Law"],LY=[.17,.47,.77];
-const X=y=>y<=1920?.2+(y-1640)/(1910-1640)*.25:.52+(y-1940)/(2025-1940)*.42;
+const X=y=>y<=1920?.2+(y-1640)/(1910-1640)*.2:.47+(y-1940)/(2025-1940)*.47;
 const tl=document.getElementById("tl"),tev=document.getElementById("tlev"),arcs=document.getElementById("tlarcs");
-tev.innerHTML=EV.map((v,i)=>`<button class="ev${v.kind?" "+v.kind:""}${v.up?" up":""}${v.side==="r"?" right":v.side?" left":""}${v.goal?" goal":""}" data-i="${i}" data-id="${v.id}" aria-pressed="false" style="left:${X(v.y)*100}%;top:${LY[v.lane]*100}%"><span class="d"></span><span class="l${v.short?" w":""}"><b>${v.goal?"Today":v.y}</b>${esc(v.short||v.who.replace(" and colleagues"," et al."))}</span></button>`).join("");
+tev.innerHTML=EV.map((v,i)=>`<button class="ev${v.kind?" "+v.kind:""}${v.up?" up":""}${v.side==="r"?" right":v.side?" left":""}${v.goal?" goal":""}" data-i="${i}" data-id="${v.id}" aria-pressed="false" style="left:${X(v.y)*100}%;top:${LY[v.lane]*100}%"><span class="d"></span><span class="l${v.short?" w":""}">${v.goal?"<b>Today</b>":`<b class="yy">${v.y}</b>`}<span class="fn">${esc(v.short||v.who.replace(" and colleagues"," et al."))}</span>${v.goal?"":`<span class="sn">${esc(v.who.includes(" and colleagues")?"Lazer et al.":v.who.split(" ").pop())}</span>`}</span></button>`).join("");
 document.getElementById("taxis").innerHTML=[1650,1700,1750,1800,1850,1900,1950,1975,2000,2025].map(y=>`<i style="left:${X(y)*100}%">${y}</i>`).join("")+`<b style="left:${(X(1910)+X(1940))*50}%"></b>`;
 let cur=0;
 function setLY(){const sh=tl.clientHeight<300,L=sh?[.14,.41,.65]:[.17,.47,.77];const g=tev.querySelector('.ev[data-id="cle"]');if(g)g.classList.toggle("left",!sh);if(L[0]===LY[0])return;LY.splice(0,3,...L);tev.querySelectorAll(".ev").forEach(b=>b.style.top=LY[EV[+b.dataset.i].lane]*100+"%");tl.querySelectorAll(".tlane").forEach((l,i)=>l.style.setProperty("--y",LY[i]*100+"%"))}
